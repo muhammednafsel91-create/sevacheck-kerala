@@ -376,7 +376,7 @@
       const shareData = {
         title: "SevaCheck Kerala",
         text: t.shared,
-        url: "https://sevacheck.org/"
+        url: "https://sevacheck.org/install/"
       };
 
       if (navigator.share) {
@@ -396,7 +396,7 @@
       const t = translations[currentLanguage];
 
       try {
-        await navigator.clipboard.writeText("https://sevacheck.org/");
+        await navigator.clipboard.writeText("https://sevacheck.org/install/");
         showMessage("shareMessage", t.copied);
       } catch (error) {
         showMessage("shareMessage", t.copyFailed);
