@@ -3,13 +3,13 @@
 // ==========================================
 
 window.SPONSOR_ADS = {
-  contactEmail: "support@sevacheck.org",
+  contactEmail: "sevacheckkerala@gmail.com",
   contactSubject: "SevaCheck Kerala Promotion Enquiry",
 
   placements: {
         homepage: {
       image: "assets/sponsor/homepage-main.jpg",
-      link: "mailto:support@sevacheck.org?subject=SevaCheck%20Kerala%20Promotion%20Enquiry"
+      link: "mailto:sevacheckkerala@gmail.com?subject=SevaCheck%20Kerala%20Promotion%20Enquiry"
     },
 
     categories: {
