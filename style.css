@@ -1826,3 +1826,37 @@ body.search-focus-mode .services-summary {
 body.search-focus-mode .service-grid {
   gap: 0.75rem;
 }
+/* PWA Install Button */
+
+.header-install-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 12px;
+  border: 1px solid var(--primary);
+  border-radius: 8px;
+  background: var(--primary-light);
+  color: var(--primary);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.header-install-btn:hover {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+#menuInstallBtn {
+  color: var(--primary);
+  font-weight: 700;
+}
+
+@media (max-width: 768px) {
+  .header-install-btn {
+    padding: 6px 9px;
+    font-size: 0.8rem;
+  }
+}
