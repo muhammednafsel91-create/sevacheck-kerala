@@ -1,1 +1,414 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1d4ed8">
+
+  <title>Install & Share | SevaCheck Kerala</title>
+  <meta name="description" content="Install or share SevaCheck Kerala for easy access to Kerala government service guidance.">
+
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" href="/assets/website-icons-logos/favicon.ico">
+  <link rel="apple-touch-icon" href="/assets/website-icons-logos/apple-touch-icon.png">
+
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --text: #0f172a;
+      --muted: #475569;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --border: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    .install-page {
+      max-width: 600px;
+      margin: auto;
+      padding: 24px 18px 35px;
+    }
+
+    .top {
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    .top img {
+      width: 85px;
+      height: 75px;
+      object-fit: contain;
+    }
+
+    .top h1 {
+      font-size: 25px;
+      color: var(--primary);
+      margin-top: 8px;
+    }
+
+    .top p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      margin-bottom: 18px;
+    }
+
+    .card h2 {
+      font-size: 19px;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 15px;
+    }
+
+    .action-btn {
+      display: block;
+      width: 100%;
+      padding: 13px 16px;
+      border: none;
+      border-radius: 9px;
+      background: var(--primary);
+      color: white;
+      font-size: 15px;
+      font-weight: bold;
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    .secondary-btn {
+      background: var(--card);
+      color: var(--primary);
+      border: 1px solid var(--primary);
+    }
+
+    .message {
+      display: none;
+      background: #eff6ff;
+      color: #1e40af;
+      border-radius: 8px;
+      padding: 12px;
+      font-size: 13px;
+      margin-top: 12px;
+    }
+
+    .instructions {
+      font-size: 14px;
+      color: var(--muted);
+      padding-left: 20px;
+    }
+
+    .instructions li {
+      margin-bottom: 8px;
+    }
+
+    .disclaimer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 22px;
+    }
+
+    .back-link {
+      display: block;
+      text-align: center;
+      color: var(--primary);
+      font-weight: bold;
+      text-decoration: none;
+      margin-top: 20px;
+    }
+
+    .language {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .language button {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 6px 13px;
+      border-radius: 20px;
+      cursor: pointer;
+    }
+
+    .language button.active {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      body {
+        background: #0f172a;
+        color: #f1f5f9;
+      }
+
+      :root {
+        --text: #f1f5f9;
+        --muted: #cbd5e1;
+        --bg: #0f172a;
+        --card: #1e293b;
+        --border: #334155;
+      }
+
+      .message {
+        background: #172554;
+        color: #bfdbfe;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="install-page">
+
+    <div class="language">
+      <button id="englishBtn" class="active" onclick="setLanguage('en')">English</button>
+      <button id="malayalamBtn" onclick="setLanguage('ml')">മലയാളം</button>
+    </div>
+
+    <header class="top">
+      <img src="/assets/logo/sevacheck-logo.png" alt="SevaCheck Kerala">
+      <h1>SevaCheck Kerala</h1>
+      <p id="subtitle">Your guide to Kerala government services</p>
+    </header>
+
+    <section class="card">
+      <h2 id="installTitle">📲 Install SevaCheck</h2>
+      <p id="installDescription">
+        Add SevaCheck to your home screen for quick and easy access.
+      </p>
+
+      <button class="action-btn" id="installBtn" onclick="installApp()">
+        Install App
+      </button>
+
+      <div class="message" id="installMessage"></div>
+    </section>
+
+    <section class="card">
+      <h2 id="shareTitle">🔗 Share SevaCheck</h2>
+      <p id="shareDescription">
+        Help others discover useful guidance for Kerala government services.
+      </p>
+
+      <button class="action-btn" onclick="shareWebsite()" id="shareBtn">
+        Share Link
+      </button>
+
+      <button class="action-btn secondary-btn" onclick="copyLink()" id="copyBtn">
+        Copy Website Link
+      </button>
+
+      <div class="message" id="shareMessage"></div>
+    </section>
+
+    <section class="card">
+      <h2 id="helpTitle">ℹ️ Installation Help</h2>
+      <ol class="instructions" id="helpInstructions">
+        <li>Open this page in your browser.</li>
+        <li>Open the browser menu (⋮).</li>
+        <li>Select "Install app" or "Add to Home screen".</li>
+        <li>Confirm to add SevaCheck to your device.</li>
+      </ol>
+    </section>
+
+    <p class="disclaimer" id="disclaimer">
+      SevaCheck Kerala is an independent guidance platform.
+      Always verify through official government sources.
+    </p>
+
+    <a href="/" class="back-link" id="homeLink">← Back to Home</a>
+
+  </main>
+
+  <script>
+    let deferredPrompt = null;
+    let currentLanguage = "en";
+
+    const translations = {
+      en: {
+        subtitle: "Your guide to Kerala government services",
+        installTitle: "📲 Install SevaCheck",
+        installDescription: "Add SevaCheck to your home screen for quick and easy access.",
+        installBtn: "Install App",
+        shareTitle: "🔗 Share SevaCheck",
+        shareDescription: "Help others discover useful guidance for Kerala government services.",
+        shareBtn: "Share Link",
+        copyBtn: "Copy Website Link",
+        helpTitle: "ℹ️ Installation Help",
+        help: [
+          "Open this page in your browser.",
+          "Open the browser menu (⋮).",
+          'Select "Install app" or "Add to Home screen".',
+          "Confirm to add SevaCheck to your device."
+        ],
+        disclaimer: "SevaCheck Kerala is an independent guidance platform. Always verify through official government sources.",
+        home: "← Back to Home",
+        installed: "SevaCheck is already installed on this device.",
+        unavailable: "Use your browser menu and select Install app or Add to Home screen.",
+        copied: "Website link copied!",
+        copyFailed: "Please copy the website address from your browser.",
+        shared: "Share SevaCheck with others."
+      },
+
+      ml: {
+        subtitle: "കേരള സർക്കാർ സേവനങ്ങൾക്കുള്ള നിങ്ങളുടെ വഴികാട്ടി",
+        installTitle: "📲 SevaCheck ഇൻസ്റ്റാൾ ചെയ്യുക",
+        installDescription: "എളുപ്പത്തിൽ തുറക്കുന്നതിനായി SevaCheck നിങ്ങളുടെ ഹോം സ്ക്രീനിൽ ചേർക്കാം.",
+        installBtn: "ആപ്പ് ഇൻസ്റ്റാൾ ചെയ്യുക",
+        shareTitle: "🔗 SevaCheck ഷെയർ ചെയ്യുക",
+        shareDescription: "കേരളത്തിലെ സർക്കാർ സേവനങ്ങളെക്കുറിച്ചുള്ള വിവരങ്ങൾ മറ്റുള്ളവരിലേക്കും എത്തിക്കൂ.",
+        shareBtn: "ലിങ്ക് ഷെയർ ചെയ്യുക",
+        copyBtn: "വെബ്സൈറ്റ് ലിങ്ക് കോപ്പി ചെയ്യുക",
+        helpTitle: "ℹ️ ഇൻസ്റ്റാളേഷൻ സഹായം",
+        help: [
+          "ഈ പേജ് ബ്രൗസറിൽ തുറക്കുക.",
+          "ബ്രൗസറിലെ മെനു (⋮) തുറക്കുക.",
+          '"Install app" അല്ലെങ്കിൽ "Add to Home screen" തിരഞ്ഞെടുക്കുക.',
+          "സ്ഥിരീകരിച്ച് SevaCheck നിങ്ങളുടെ ഉപകരണത്തിൽ ചേർക്കുക."
+        ],
+        disclaimer: "SevaCheck Kerala ഒരു സ്വതന്ത്ര മാർഗനിർദേശ പ്ലാറ്റ്ഫോമാണ്. ഔദ്യോഗിക സർക്കാർ സ്രോതസ്സുകളിൽ വിവരങ്ങൾ സ്ഥിരീകരിക്കുക.",
+        home: "← ഹോം പേജിലേക്ക് മടങ്ങുക",
+        installed: "SevaCheck ഈ ഉപകരണത്തിൽ ഇതിനകം ഇൻസ്റ്റാൾ ചെയ്തിട്ടുണ്ട്.",
+        unavailable: "ബ്രൗസർ മെനു തുറന്ന് Install app അല്ലെങ്കിൽ Add to Home screen തിരഞ്ഞെടുക്കുക.",
+        copied: "വെബ്സൈറ്റ് ലിങ്ക് കോപ്പി ചെയ്തു!",
+        copyFailed: "ബ്രൗസറിലെ വെബ്സൈറ്റ് വിലാസം കോപ്പി ചെയ്യുക.",
+        shared: "SevaCheck മറ്റുള്ളവരുമായി ഷെയർ ചെയ്യൂ."
+      }
+    };
+
+    function setLanguage(lang) {
+      currentLanguage = lang;
+      const t = translations[lang];
+
+      document.documentElement.lang = lang;
+
+      document.getElementById("subtitle").textContent = t.subtitle;
+      document.getElementById("installTitle").textContent = t.installTitle;
+      document.getElementById("installDescription").textContent = t.installDescription;
+      document.getElementById("installBtn").textContent = t.installBtn;
+      document.getElementById("shareTitle").textContent = t.shareTitle;
+      document.getElementById("shareDescription").textContent = t.shareDescription;
+      document.getElementById("shareBtn").textContent = t.shareBtn;
+      document.getElementById("copyBtn").textContent = t.copyBtn;
+      document.getElementById("helpTitle").textContent = t.helpTitle;
+      document.getElementById("disclaimer").textContent = t.disclaimer;
+      document.getElementById("homeLink").textContent = t.home;
+
+      document.getElementById("helpInstructions").innerHTML =
+        t.help.map(item => "<li>" + item + "</li>").join("");
+
+      document.getElementById("englishBtn").classList.toggle("active", lang === "en");
+      document.getElementById("malayalamBtn").classList.toggle("active", lang === "ml");
+    }
+
+    function isInstalled() {
+      return window.matchMedia("(display-mode: standalone)").matches ||
+        window.navigator.standalone === true;
+    }
+
+    function showMessage(id, message) {
+      const box = document.getElementById(id);
+      box.textContent = message;
+      box.style.display = "block";
+    }
+
+    window.addEventListener("beforeinstallprompt", (event) => {
+      event.preventDefault();
+      deferredPrompt = event;
+    });
+
+    window.addEventListener("appinstalled", () => {
+      deferredPrompt = null;
+      showMessage("installMessage", translations[currentLanguage].installed);
+      document.getElementById("installBtn").style.display = "none";
+    });
+
+    async function installApp() {
+      const t = translations[currentLanguage];
+
+      if (isInstalled()) {
+        showMessage("installMessage", t.installed);
+        document.getElementById("installBtn").style.display = "none";
+        return;
+      }
+
+      if (!deferredPrompt) {
+        showMessage("installMessage", t.unavailable);
+        return;
+      }
+
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+    }
+
+    async function shareWebsite() {
+      const t = translations[currentLanguage];
+      const shareData = {
+        title: "SevaCheck Kerala",
+        text: t.shared,
+        url: "https://sevacheck.org/"
+      };
+
+      if (navigator.share) {
+        try {
+          await navigator.share(shareData);
+        } catch (error) {
+          if (error.name !== "AbortError") {
+            showMessage("shareMessage", t.copyFailed);
+          }
+        }
+      } else {
+        copyLink();
+      }
+    }
+
+    async function copyLink() {
+      const t = translations[currentLanguage];
+
+      try {
+        await navigator.clipboard.writeText("https://sevacheck.org/");
+        showMessage("shareMessage", t.copied);
+      } catch (error) {
+        showMessage("shareMessage", t.copyFailed);
+      }
+    }
+
+    if (isInstalled()) {
+      document.getElementById("installBtn").style.display = "none";
+      showMessage("installMessage", translations.en.installed);
+    }
+  </script>
+
+</body>
+</html>
+
