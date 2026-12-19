@@ -1867,37 +1867,39 @@ body.search-focus-mode .service-grid {
   display: none;
 }
 
+
 /* =========================================
-   SEVACHECK HEADER + HERO BACKGROUND
+   SEVACHECK — HEADER & HERO BRAND BACKGROUND
    ========================================= */
 
 :root {
-  --sevacheck-brand-background:
+  --sc-navy: #0b1f3a;
+  --sc-blue: #123b55;
+  --sc-teal: #0f766e;
+  --sc-gold: #f2c66d;
+
+  --sc-brand-gradient:
     radial-gradient(
-      circle at 88% 18%,
-      rgba(212, 170, 82, 0.16),
-      transparent 26%
-    ),
-    radial-gradient(
-      circle at 12% 85%,
-      rgba(20, 184, 166, 0.18),
-      transparent 30%
+      circle at 88% 12%,
+      rgba(242, 198, 109, 0.15),
+      transparent 27%
     ),
     linear-gradient(
       115deg,
-      #0b1f3a 0%,
-      #123b55 56%,
-      #0f766e 100%
+      var(--sc-navy) 0%,
+      var(--sc-blue) 56%,
+      var(--sc-teal) 100%
     );
 }
 
-header.site-header,
-.hero-redesign {
-  background: var(--sevacheck-brand-background);
-}
+/* Header Background */
 
-.hero-redesign .hero-image-wrapper {
-  display: none;
+header.site-header {
+  position: sticky;
+  isolation: isolate;
+  background: var(--sc-brand-gradient);
+  border-bottom: 1px solid rgba(242, 198, 109, 0.3);
+  box-shadow: 0 4px 18px rgba(4, 16, 31, 0.16);
 }
 
 .site-header .brand-name {
@@ -1905,10 +1907,172 @@ header.site-header,
 }
 
 .site-header .brand-name small {
-  color: #f2c66d;
+  color: var(--sc-gold);
 }
 
-header.site-header {
-  border-bottom-color: rgba(242, 198, 109, 0.28);
-  box-shadow: 0 4px 18px rgba(4, 16, 31, 0.16);
+.site-header .brand-logo {
+  background: #ffffff;
+  border-color: rgba(242, 198, 109, 0.4);
+}
+
+.site-header .menu-toggle span {
+  background: #f8fafc;
+  box-shadow: 0 0 7px rgba(94, 234, 212, 0.22);
+}
+
+.site-header .lang-btn {
+  color: rgba(248, 250, 252, 0.9);
+}
+
+.site-header .lang-divider {
+  color: rgba(248, 250, 252, 0.5);
+}
+
+.site-header .lang-btn.active {
+  background: var(--sc-gold);
+  color: #10283d !important;
+}
+
+.site-header .theme-toggle-btn {
+  color: #f8fafc;
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+/* Hero Background */
+
+.hero-redesign {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--sc-brand-gradient);
+}
+
+/* Subtle Animated Background Lines */
+
+.hero-redesign::before {
+  content: "";
+  position: absolute;
+  inset: -35%;
+  z-index: 0;
+  pointer-events: none;
+
+  background:
+    radial-gradient(
+      ellipse at 22% 38%,
+      transparent 0 27%,
+      rgba(94, 234, 212, 0.16) 27.2%,
+      transparent 27.7%
+    ),
+    radial-gradient(
+      ellipse at 78% 64%,
+      transparent 0 34%,
+      rgba(242, 198, 109, 0.15) 34.2%,
+      transparent 34.7%
+    );
+
+  transform: rotate(-12deg);
+  animation: sc-background-drift 26s ease-in-out infinite alternate;
+}
+
+/* Soft Ambient Glow */
+
+.hero-redesign::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+
+  width: 75%;
+  height: 90%;
+  right: -20%;
+  bottom: -45%;
+
+  background: radial-gradient(
+    ellipse,
+    rgba(45, 212, 191, 0.2),
+    transparent 68%
+  );
+
+  filter: blur(25px);
+  animation: sc-soft-glow 12s ease-in-out infinite alternate;
+}
+
+/* Keep All Hero Content Above Background */
+
+.hero-redesign .hero-content {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-redesign .hero-text,
+.hero-redesign .search-wrapper,
+.hero-redesign .category-section {
+  position: relative;
+  z-index: 1;
+}
+
+/* Background Animations */
+
+@keyframes sc-background-drift {
+  from {
+    transform: translate3d(-1.5%, -1%, 0) rotate(-12deg);
+  }
+  to {
+    transform: translate3d(1.5%, 1%, 0) rotate(-8deg);
+  }
+}
+
+@keyframes sc-soft-glow {
+  from {
+    opacity: 0.4;
+    transform: translate3d(-3%, 0, 0) scale(0.95);
+  }
+  to {
+    opacity: 0.85;
+    transform: translate3d(3%, -2%, 0) scale(1.08);
+  }
+}
+
+/* Tablet Responsive */
+
+@media (max-width: 768px) {
+  .hero-redesign {
+    min-height: 0;
+    padding: 2.5rem 1rem 1.75rem;
+  }
+
+  .hero-redesign::before {
+    inset: -25%;
+  }
+
+  .hero-redesign::after {
+    width: 100%;
+    right: -35%;
+  }
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 480px) {
+  .hero-redesign {
+    padding: 2rem 0.85rem 1.4rem;
+  }
+
+  .hero-redesign .hero-text h1 {
+    font-size: clamp(1.55rem, 7vw, 1.9rem);
+  }
+
+  .hero-redesign .hero-text p {
+    font-size: 0.92rem;
+  }
+}
+
+/* Accessibility: Reduce Motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-redesign::before,
+  .hero-redesign::after {
+    animation: none;
+  }
 }
