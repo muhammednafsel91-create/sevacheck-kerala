@@ -1928,11 +1928,12 @@ header.site-header {
   color: var(--sc-gold);
 }
 
-.site-header .brand-logo {
-  background: rgba(255, 255, 255, 0.16);
+..site-header .brand-logo {
+  background: transparent;
   border: none;
-  border-radius: 6px;
-  padding: 2px 4px;
+  border-radius: 0;
+  padding: 0;
+  box-shadow: none;
 }
 .site-header .menu-toggle span {
   background: #f8fafc;
