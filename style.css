@@ -1867,28 +1867,29 @@ body.search-focus-mode .service-grid {
   display: none;
 }
 
-
+      
 /* =========================================
-   SEVACHECK — HEADER & HERO BRAND BACKGROUND
+   SEVACHECK — GREEN & TEAL BRAND BACKGROUND
    ========================================= */
 
 :root {
-  --sc-navy: #0b1f3a;
-  --sc-blue: #123b55;
+  --sc-navy: #123b55;
+  --sc-blue: #164e52;
   --sc-teal: #0f766e;
+  --sc-green: #064e3b;
   --sc-gold: #f2c66d;
 
   --sc-brand-gradient:
     radial-gradient(
-      circle at 88% 12%,
-      rgba(242, 198, 109, 0.15),
-      transparent 27%
+      circle at 85% 15%,
+      rgba(242, 198, 109, 0.08),
+      transparent 28%
     ),
     linear-gradient(
       115deg,
-      var(--sc-navy) 0%,
-      var(--sc-blue) 56%,
-      var(--sc-teal) 100%
+      var(--sc-green) 0%,
+      var(--sc-teal) 58%,
+      var(--sc-blue) 100%
     );
 }
 
@@ -1898,8 +1899,8 @@ header.site-header {
   position: sticky;
   isolation: isolate;
   background: var(--sc-brand-gradient);
-  border-bottom: 1px solid rgba(242, 198, 109, 0.3);
-  box-shadow: 0 4px 18px rgba(4, 16, 31, 0.16);
+  border-bottom: 1px solid rgba(242, 198, 109, 0.25);
+  box-shadow: 0 4px 18px rgba(4, 16, 31, 0.12);
 }
 
 .site-header .brand-name {
@@ -1912,12 +1913,12 @@ header.site-header {
 
 .site-header .brand-logo {
   background: #ffffff;
-  border-color: rgba(242, 198, 109, 0.4);
+  border-color: rgba(242, 198, 109, 0.35);
 }
 
 .site-header .menu-toggle span {
   background: #f8fafc;
-  box-shadow: 0 0 7px rgba(94, 234, 212, 0.22);
+  box-shadow: 0 0 6px rgba(94, 234, 212, 0.18);
 }
 
 .site-header .lang-btn {
@@ -1936,7 +1937,7 @@ header.site-header {
 .site-header .theme-toggle-btn {
   color: #f8fafc;
   background: rgba(255, 255, 255, 0.1);
-  border-color: rgba(255, 255, 255, 0.28);
+  border-color: rgba(255, 255, 255, 0.25);
 }
 
 /* Hero Background */
@@ -1948,7 +1949,7 @@ header.site-header {
   background: var(--sc-brand-gradient);
 }
 
-/* Subtle Animated Background Lines */
+/* Static Curved Background Lines */
 
 .hero-redesign::before {
   content: "";
@@ -1959,46 +1960,68 @@ header.site-header {
 
   background:
     radial-gradient(
-      ellipse at 22% 38%,
-      transparent 0 27%,
-      rgba(94, 234, 212, 0.16) 27.2%,
-      transparent 27.7%
+      ellipse at 20% 40%,
+      transparent 0 31%,
+      rgba(167, 243, 208, 0.13) 31.2%,
+      transparent 31.6%
     ),
     radial-gradient(
-      ellipse at 78% 64%,
-      transparent 0 34%,
-      rgba(242, 198, 109, 0.15) 34.2%,
-      transparent 34.7%
+      ellipse at 78% 62%,
+      transparent 0 36%,
+      rgba(94, 234, 212, 0.12) 36.2%,
+      transparent 36.6%
+    ),
+    radial-gradient(
+      ellipse at 48% 82%,
+      transparent 0 43%,
+      rgba(242, 198, 109, 0.08) 43.2%,
+      transparent 43.6%
     );
 
-  transform: rotate(-12deg);
-  animation: sc-background-drift 26s ease-in-out infinite alternate;
+  transform: rotate(-10deg);
+  animation: sc-background-drift 30s ease-in-out infinite alternate;
 }
 
-/* Soft Ambient Glow */
+/* Travelling Glow Along a Curved Line */
 
 .hero-redesign::after {
   content: "";
   position: absolute;
+  inset: -35%;
   z-index: 0;
   pointer-events: none;
 
-  width: 75%;
-  height: 90%;
-  right: -20%;
-  bottom: -45%;
-
-  background: radial-gradient(
-    ellipse,
-    rgba(45, 212, 191, 0.2),
-    transparent 68%
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg 65deg,
+    rgba(94, 234, 212, 0.12) 85deg,
+    rgba(94, 234, 212, 0.75) 100deg,
+    rgba(255, 255, 255, 0.85) 106deg,
+    rgba(242, 198, 109, 0.55) 112deg,
+    transparent 130deg 360deg
   );
 
-  filter: blur(25px);
-  animation: sc-soft-glow 12s ease-in-out infinite alternate;
+  -webkit-mask:
+    radial-gradient(
+      ellipse 50% 35% at 50% 50%,
+      transparent 0 48%,
+      #000 49% 50%,
+      transparent 51%
+    );
+
+  mask:
+    radial-gradient(
+      ellipse 50% 35% at 50% 50%,
+      transparent 0 48%,
+      #000 49% 50%,
+      transparent 51%
+    );
+
+  filter: blur(2px);
+  animation: sc-line-glow-travel 22s linear infinite;
 }
 
-/* Keep All Hero Content Above Background */
+/* Keep Hero Text Above Effects */
 
 .hero-redesign .hero-content {
   position: relative;
@@ -2012,25 +2035,27 @@ header.site-header {
   z-index: 1;
 }
 
-/* Background Animations */
+/* Slow Background Movement */
 
 @keyframes sc-background-drift {
   from {
-    transform: translate3d(-1.5%, -1%, 0) rotate(-12deg);
+    transform: translate3d(-0.5%, -0.5%, 0) rotate(-10deg);
   }
   to {
-    transform: translate3d(1.5%, 1%, 0) rotate(-8deg);
+    transform: translate3d(0.5%, 0.5%, 0) rotate(-7deg);
   }
 }
 
-@keyframes sc-soft-glow {
+/* Continuous Travelling Light */
+
+@keyframes sc-line-glow-travel {
   from {
-    opacity: 0.4;
-    transform: translate3d(-3%, 0, 0) scale(0.95);
+    transform: rotate(0deg);
+    opacity: 0.45;
   }
   to {
-    opacity: 0.85;
-    transform: translate3d(3%, -2%, 0) scale(1.08);
+    transform: rotate(360deg);
+    opacity: 0.8;
   }
 }
 
@@ -2042,13 +2067,9 @@ header.site-header {
     padding: 2.5rem 1rem 1.75rem;
   }
 
-  .hero-redesign::before {
-    inset: -25%;
-  }
-
+  .hero-redesign::before,
   .hero-redesign::after {
-    width: 100%;
-    right: -35%;
+    inset: -25%;
   }
 }
 
