@@ -1622,10 +1622,9 @@ html[data-theme="dark"] {
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  padding: 0.4rem 1rem;
-  gap: 0.25rem;
+  padding: 0.2rem 0.8rem;
+  gap: 0.12rem;
 }
-
 .header-top-row {
   display: flex;
   align-items: center;
