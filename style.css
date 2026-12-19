@@ -1651,9 +1651,11 @@ html[data-theme="dark"] {
   color: var(--primary);
 }
 
-.header-menu {
+..header-menu {
+  display: block;
   position: relative;
-  flex-shrink: 0;
+  flex: 0 0 40px;
+  margin-left: auto;
 }
 
 .menu-toggle {
