@@ -1630,7 +1630,7 @@ html[data-theme="dark"] {
   display: flex;
   align-items: center;
   justify-content: flex-start;
-  width: 100%;
+width: auto;
   gap: 0.5rem;
 }
 
