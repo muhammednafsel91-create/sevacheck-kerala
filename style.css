@@ -1637,9 +1637,10 @@ html[data-theme="dark"] {
 }
 
 .brand-logo {
-  width: 210px;
-  height: 72px;
+  width: 230px;
+  height: 76px;
   object-fit: contain;
+  flex-shrink: 0;
 }
 
 .brand-name {
