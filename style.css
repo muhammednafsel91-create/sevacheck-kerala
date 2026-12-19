@@ -1651,7 +1651,7 @@ html[data-theme="dark"] {
   color: var(--primary);
 }
 
-..header-menu {
+.header-menu {
   display: block;
   position: relative;
   flex: 0 0 40px;
