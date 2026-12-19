@@ -118,7 +118,7 @@ header {
   display: block;
   width: 190px;
   height: 80px;
-  object-fit: cover;
+  object-fit: contain;
   flex-shrink: 0;
   border: 1px solid #cbd5e1;
   border-radius: 10px;
