@@ -1620,10 +1620,11 @@ html[data-theme="dark"] {
 
 .nav-container {
   display: flex;
-  flex-direction: column;
-  align-items: stretch;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
   padding: 0.2rem 0.8rem;
-  gap: 0.12rem;
+  gap: 0.5rem;
 }
 .header-top-row {
   display: flex;
