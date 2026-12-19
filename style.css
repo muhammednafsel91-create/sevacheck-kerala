@@ -1748,11 +1748,11 @@ html[data-theme="dark"] {
     gap: 0.2rem;
   }
 
-  .brand-logo {
+.brand-logo {
   width: 160px;
   height: 68px;
-  object-fit: cover;
-  }
+  object-fit: contain;
+}
 
   .brand-name {
     font-size: 1.15rem;
