@@ -1928,7 +1928,7 @@ header.site-header {
   color: var(--sc-gold);
 }
 
-..site-header .brand-logo {
+.site-header .brand-logo {
   background: transparent;
   border: none;
   border-radius: 0;
