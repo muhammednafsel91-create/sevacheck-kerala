@@ -1627,11 +1627,7 @@ html[data-theme="dark"] {
   gap: 0.5rem;
 }
 .header-top-row {
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-width: auto;
-  gap: 0.5rem;
+  display: contents;
 }
 
 .brand {
