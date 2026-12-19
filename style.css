@@ -1784,15 +1784,7 @@ html[data-theme="dark"] {
   }
 }
 
-  .menu-dropdown {
-    width: min(210px, calc(100vw - 24px));
-  }
 
-  .menu-dropdown nav {
-    width: auto;
-    overflow: visible;
-  }
-}
 
 @media (max-width: 360px) {
   .brand-name {
