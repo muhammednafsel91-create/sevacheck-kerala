@@ -1922,7 +1922,10 @@ header.site-header {
   background: #f8fafc;
   box-shadow: 0 0 6px rgba(94, 234, 212, 0.18);
 }
-
+.site-header .lang-switch-container {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.28);
+}
 .site-header .lang-btn {
   color: rgba(248, 250, 252, 0.9);
 }
