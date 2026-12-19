@@ -1746,11 +1746,10 @@ html[data-theme="dark"] {
   }
 
 .brand-logo {
-  width: 185px;
-  height: 62px;
+  width: 200px;
+  height: 66px;
   object-fit: contain;
 }
-
   .brand-name {
     font-size: 1.15rem;
   }
