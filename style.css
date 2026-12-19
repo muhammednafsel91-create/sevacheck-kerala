@@ -1637,8 +1637,8 @@ html[data-theme="dark"] {
 }
 
 .brand-logo {
-  width: 230px;
-  height: 76px;
+  width: 260px;
+  height: 100px;
   object-fit: contain;
   flex-shrink: 0;
 }
