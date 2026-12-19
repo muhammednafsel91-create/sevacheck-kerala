@@ -1866,3 +1866,49 @@ body.search-focus-mode .service-grid {
 .header-top-row:has(.header-menu[open]) .header-install-btn {
   display: none;
 }
+
+/* =========================================
+   SEVACHECK HEADER + HERO BACKGROUND
+   ========================================= */
+
+:root {
+  --sevacheck-brand-background:
+    radial-gradient(
+      circle at 88% 18%,
+      rgba(212, 170, 82, 0.16),
+      transparent 26%
+    ),
+    radial-gradient(
+      circle at 12% 85%,
+      rgba(20, 184, 166, 0.18),
+      transparent 30%
+    ),
+    linear-gradient(
+      115deg,
+      #0b1f3a 0%,
+      #123b55 56%,
+      #0f766e 100%
+    );
+}
+
+header.site-header,
+.hero-redesign {
+  background: var(--sevacheck-brand-background);
+}
+
+.hero-redesign .hero-image-wrapper {
+  display: none;
+}
+
+.site-header .brand-name {
+  color: #f8fafc;
+}
+
+.site-header .brand-name small {
+  color: #f2c66d;
+}
+
+header.site-header {
+  border-bottom-color: rgba(242, 198, 109, 0.28);
+  box-shadow: 0 4px 18px rgba(4, 16, 31, 0.16);
+}
