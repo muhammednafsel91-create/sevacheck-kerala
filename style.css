@@ -1635,9 +1635,9 @@ width: auto;
 }
 
 .brand {
-  flex: 0 1 auto;
+  flex: 0 0 auto;
   min-width: 0;
-  margin-right: auto;
+  margin-right: 0;
 }
 
 .brand-logo {
