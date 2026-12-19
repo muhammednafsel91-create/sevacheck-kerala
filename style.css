@@ -1748,9 +1748,10 @@ html[data-theme="dark"] {
   }
 
 .brand-logo {
-  width: 230px;
-  height: 85px;
+  width: 180px;
+  height: 110px;
   object-fit: contain;
+  flex-shrink: 0;
 }
   .brand-name {
     font-size: 1.15rem;
