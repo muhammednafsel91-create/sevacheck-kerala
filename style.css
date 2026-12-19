@@ -1792,7 +1792,7 @@ html[data-theme="dark"] {
     font-size: 1.05rem;
   }
 
-..brand-logo {
+.brand-logo {
   width: 100%;
   max-width: 170px;
   height: 58px;
