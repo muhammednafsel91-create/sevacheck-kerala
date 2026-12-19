@@ -1749,18 +1749,19 @@ html[data-theme="dark"] {
     gap: 0.2rem;
   }
 
-  .brand {
-    flex: 0 1 auto;
-    min-width: 0;
-    margin-left: 0;
-  }
+.brand {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin-left: 0;
+}
 
-  .brand-logo {
-    width: 220px;
-    height: 100px;
-    object-fit: contain;
-    flex-shrink: 1;
-  }
+.brand-logo {
+  width: 100%;
+  max-width: 210px;
+  height: 62px;
+  object-fit: contain;
+  flex-shrink: 1;
+}
 
   .header-controls {
     flex: 0 1 auto;
@@ -1791,9 +1792,10 @@ html[data-theme="dark"] {
     font-size: 1.05rem;
   }
 
-.brand-logo {
-  width: 190px;
-  height: 75px;
+..brand-logo {
+  width: 100%;
+  max-width: 170px;
+  height: 58px;
   object-fit: contain;
 }
 
@@ -1927,10 +1929,10 @@ header.site-header {
 }
 
 .site-header .brand-logo {
-  background: rgba(255, 255, 255, 0.94);
+  background: rgba(255, 255, 255, 0.16);
   border: none;
-  border-radius: 12px;
-  padding: 4px 8px;
+  border-radius: 6px;
+  padding: 2px 4px;
 }
 .site-header .menu-toggle span {
   background: #f8fafc;
