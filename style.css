@@ -2091,9 +2091,133 @@ header.site-header {
 
 /* Accessibility: Reduce Motion */
 
-@media (prefers-reduced-motion: reduce) {
-  .hero-redesign::before,
-  .hero-redesign::after {
-    animation: none;
-  }
+
+/* ==========================================
+   SEVACHECK — FINAL GREEN THEME
+   LIGHT MODE + DARK MODE + HERO BOTTOM FADE
+   ========================================== */
+
+/* LIGHT MODE */
+
+:root {
+  --primary: #0f766e;
+  --primary-dark: #064e3b;
+  --primary-light: #e5f1ea;
+  --accent: #0f766e;
+
+  --text-main: #16352a;
+  --text-muted: #53685d;
+
+  --bg-page: #f3f8f4;
+  --bg-card: #ffffff;
+  --border-color: #dce9e1;
+
+  --sc-green: #064e3b;
+  --sc-teal: #0f766e;
+  --sc-navy: #123b55;
+  --sc-gold: #f2c66d;
+
+  --sc-brand-gradient:
+    radial-gradient(
+      circle at 85% 15%,
+      rgba(242, 198, 109, 0.08),
+      transparent 28%
+    ),
+    linear-gradient(
+      115deg,
+      #064e3b 0%,
+      #0f766e 58%,
+      #123b55 100%
+    );
+}
+
+/* DARK MODE */
+
+:root[data-theme="dark"],
+html[data-theme="dark"] {
+  --primary: #5cc9a7;
+  --primary-dark: #0f766e;
+  --primary-light: rgba(94, 234, 212, 0.12);
+  --accent: #5cc9a7;
+
+  --text-main: #eaf4ed;
+  --text-muted: #a8b9ae;
+
+  --bg-page: #0d1c17;
+  --bg-card: #172b22;
+  --border-color: #284438;
+
+  --sc-green: #073d35;
+  --sc-teal: #0b5548;
+  --sc-navy: #102d29;
+
+  --sc-brand-gradient:
+    radial-gradient(
+      circle at 85% 15%,
+      rgba(242, 198, 109, 0.06),
+      transparent 28%
+    ),
+    linear-gradient(
+      115deg,
+      #073d35 0%,
+      #0b5548 58%,
+      #102d29 100%
+    );
+}
+
+/* HEADER — BOTH THEMES */
+
+header.site-header {
+  background: var(--sc-brand-gradient);
+  border-bottom-color: rgba(242, 198, 109, 0.22);
+}
+
+/* HERO — SMOOTH BOTTOM FADE */
+
+.hero-redesign {
+  background:
+    linear-gradient(
+      to bottom,
+      transparent calc(100% - 110px),
+      var(--bg-page) 100%
+    ),
+    var(--sc-brand-gradient);
+}
+
+/* Keep the Hero effects subtle */
+
+.hero-redesign::before {
+  opacity: 0.85;
+}
+
+.hero-redesign::after {
+  opacity: 0.65;
+}
+
+/* Sponsor area and remaining page use the theme background */
+
+body {
+  background-color: var(--bg-page);
+  color: var(--text-main);
+}
+
+main {
+  background-color: transparent;
+}
+
+/* Smooth theme transition */
+
+body,
+header.site-header,
+.sponsor-contact,
+.sponsor-banner,
+.category-section,
+.service-card,
+.detail-card,
+.static-page,
+footer {
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease;
 }
