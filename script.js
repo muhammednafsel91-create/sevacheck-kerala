@@ -381,7 +381,13 @@ document.addEventListener("DOMContentLoaded", function () {
 
   searchInput.addEventListener("focus", updateSearchFocusMode);
   searchInput.addEventListener("blur", updateSearchFocusMode);
+searchInput.addEventListener("focus", function () {
+  document.body.classList.add("search-active");
+});
 
+searchInput.addEventListener("blur", function () {
+  document.body.classList.remove("search-active");
+});
   if (viewport) {
     viewport.addEventListener("resize", updateSearchFocusMode);
   }
