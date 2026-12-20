@@ -2249,8 +2249,9 @@ footer {
   color: var(--sc-gold);
 }
 
+
 /* ==========================================
-   SEVACHECK — SEARCH BAR REDESIGN
+   SEVACHECK — SEARCH BAR GLASS REDESIGN
    ========================================== */
 
 .hero .search-wrapper.search-control-row {
@@ -2262,6 +2263,8 @@ footer {
   width: 100%;
   margin: 0 auto;
   position: relative;
+  border-radius: 16px;
+  animation: search-glass-glow 4s ease-in-out infinite;
 }
 
 .hero .search-wrapper .search-input {
@@ -2270,29 +2273,34 @@ footer {
   min-height: 62px;
   box-sizing: border-box;
   padding: 0.95rem 1rem 0.95rem 3.1rem;
-  border: 1px solid rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.38);
   border-radius: 13px;
-  background: #ffffff;
-  color: #16352a;
-  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.16);
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.12);
   animation: none;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease,
+              background 0.25s ease;
 }
 
 .hero .search-wrapper .search-input::placeholder {
-  color: #64748b;
+  color: rgba(255, 255, 255, 0.82);
   opacity: 1;
 }
 
 .hero .search-wrapper .search-input:focus {
+  outline: none;
   border-color: #f2c66d;
-  box-shadow: 0 0 0 3px rgba(242, 198, 109, 0.28),
-              0 5px 18px rgba(0, 0, 0, 0.16);
+  background: rgba(255, 255, 255, 0.21);
+  box-shadow: 0 0 0 3px rgba(242, 198, 109, 0.22),
+              0 5px 20px rgba(0, 0, 0, 0.16);
 }
 
 .hero .search-wrapper .search-icon {
-  color: #123b55;
-  text-shadow: none;
+  color: #ffffff;
+  text-shadow: 0 1px 5px rgba(0, 0, 0, 0.2);
   filter: none;
   z-index: 2;
 }
@@ -2303,12 +2311,14 @@ footer {
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid rgba(242, 198, 109, 0.55);
+  border: 1px solid rgba(242, 198, 109, 0.48);
   border-radius: 13px;
-  background: #123b55;
+  background: rgba(255, 255, 255, 0.13);
   color: #f2c66d;
   cursor: default;
-  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.16);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.12);
 }
 
 .find-me-button svg {
@@ -2319,6 +2329,45 @@ footer {
   stroke-width: 1.8;
   stroke-linecap: round;
   stroke-linejoin: round;
+}
+
+/* Dark Mode */
+:root[data-theme="dark"] .hero .search-wrapper .search-input,
+html[data-theme="dark"] .hero .search-wrapper .search-input {
+  background: rgba(5, 25, 23, 0.28);
+  border-color: rgba(148, 230, 210, 0.3);
+  color: #ffffff;
+}
+
+:root[data-theme="dark"] .hero .search-wrapper .search-input:focus,
+html[data-theme="dark"] .hero .search-wrapper .search-input:focus {
+  background: rgba(5, 25, 23, 0.38);
+}
+
+:root[data-theme="dark"] .find-me-button,
+html[data-theme="dark"] .find-me-button {
+  background: rgba(5, 25, 23, 0.25);
+  border-color: rgba(242, 198, 109, 0.42);
+}
+
+/* Soft Glow Animation */
+@keyframes search-glass-glow {
+  0%, 100% {
+    box-shadow: 0 0 5px rgba(94, 234, 212, 0.10);
+  }
+  50% {
+    box-shadow: 0 0 13px rgba(94, 234, 212, 0.23),
+                0 0 18px rgba(242, 198, 109, 0.10);
+  }
+}
+
+/* Search Active — All Screen Sizes */
+body.search-active .hero .search-wrapper.search-control-row {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+body.search-active .hero .search-wrapper .find-me-button {
+  display: none;
 }
 
 @media (max-width: 480px) {
@@ -2344,5 +2393,11 @@ footer {
   .find-me-button svg {
     width: 24px;
     height: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero .search-wrapper.search-control-row {
+    animation: none;
   }
 }
