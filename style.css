@@ -2243,3 +2243,8 @@ footer {
     color 0.25s ease,
     border-color 0.25s ease;
 }
+
+.hero-heading-highlight {
+  display: block;
+  color: var(--sc-gold);
+}
