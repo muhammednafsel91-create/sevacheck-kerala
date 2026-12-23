@@ -168,6 +168,7 @@ const translations = {
     emptyStateText: "'വരുമാനം', 'പാസ്‌പോർട്ട്', 'ജനന സർട്ടിഫിക്കറ്റ്' തുടങ്ങിയ വാക്കുകൾ ഉപയോഗിച്ച് തിരയുക.",
     viewChecklistBtn: "വിശദാംശങ്ങളും രേഖകളും കാണുക →",
     backToHome: "← പ്രധാന ലിസ്റ്റിലേക്ക് മടങ്ങുക",
+    backToHomeScreen: "← ഹോം സ്ക്രീനിലേക്ക് മടങ്ങുക",
     headingWho: "👥 ഇത് ആർക്കൊക്കെ ആവശ്യമാണ്?",
     headingEligibility: "✅ പ്രാഥമിക യോഗ്യതകൾ",
     headingDocs: "📄 കരുതേണ്ട പ്രധാന രേഖകൾ",
@@ -450,6 +451,13 @@ function navigateTo(viewName, updateHistory = true) {
     currentSubcategory = null;
     currentChildSubcategory = null;
     currentSearchQuery = "";
+
+    const homeHero = document.querySelector("#view-home .hero");
+    const homeCategories = document.querySelector("#view-home .category-cards-section");
+    const categoryToolbar = document.getElementById("categoryResultsToolbar");
+    if (homeHero) homeHero.hidden = false;
+    if (homeCategories) homeCategories.hidden = false;
+    if (categoryToolbar) categoryToolbar.hidden = true;
 
     const searchInput = document.getElementById("searchInput");
     if (searchInput) searchInput.value = "";
