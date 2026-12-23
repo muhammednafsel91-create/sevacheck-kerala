@@ -2432,28 +2432,6 @@ body.search-focus-mode #view-home > .category-section {
   margin: 0 auto;
 }
 
-.hero-redesign .sponsor-contact--compact {
-  display: flex;
-  justify-content: flex-end;
-  align-items: center;
-  margin-top: 0.55rem;
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
-}
-
-.hero-redesign .sponsor-contact--compact .sponsor-contact-link {
-  width: auto;
-  min-height: 36px;
-  padding: 0.5rem 0.9rem;
-  border-radius: 8px;
-  font-size: 0.78rem;
-  white-space: normal;
-  text-align: center;
-}
-
 @media (max-width: 600px) {
   .hero-redesign #sponsorSection {
     margin-top: 0.9rem;
@@ -2467,16 +2445,6 @@ body.search-focus-mode #view-home > .category-section {
     max-height: 150px;
   }
 
-  .hero-redesign .sponsor-contact--compact {
-    justify-content: center;
-    margin-top: 0.45rem;
-  }
-
-  .hero-redesign .sponsor-contact--compact .sponsor-contact-link {
-    width: 100%;
-    max-width: 100%;
-    min-height: 38px;
-  }
 }
 
 @media (max-width: 360px) {
