@@ -247,18 +247,7 @@ function renderSponsorAd(placementKey, containerId) {
       : "";
 
   const isEmailLink = /^mailto:/i.test(sponsorLink);
-  const email = window.SPONSOR_ADS?.contactEmail || "sevacheckkerala@gmail.com";
-  const subject = window.SPONSOR_ADS?.contactSubject || "SevaCheck Kerala Promotion Enquiry";
-  const contactUrl = `mailto:${email}?subject=${encodeURIComponent(subject)}`;
   const isMalayalam = currentLang === "ml";
-
-  const contactHtml = `
-    <div class="sponsor-contact sponsor-contact--compact">
-      <a class="sponsor-contact-link" href="${escapeHtml(contactUrl)}">
-        ${isMalayalam ? "പരസ്യത്തിനായി ഇമെയിൽ ചെയ്യുക →" : "ENQUIRE ABOUT ADVERTISING →"}
-      </a>
-    </div>
-  `;
 
   const fallbackContactHtml = `
     <div class="sponsor-contact">
@@ -268,9 +257,6 @@ function renderSponsorAd(placementKey, containerId) {
           ? "നിങ്ങളുടെ സ്ഥാപനത്തിനോ ബിസിനസിനോ SevaCheck Kerala-യിൽ പരസ്യം നൽകാം."
           : "Promote your organisation or business on SevaCheck Kerala."}</p>
       </div>
-      <a class="sponsor-contact-link" href="${escapeHtml(contactUrl)}">
-        ${isMalayalam ? "ഇമെയിൽ വഴി ബന്ധപ്പെടുക →" : "CONTACT BY EMAIL →"}
-      </a>
     </div>
   `;
 
@@ -287,7 +273,7 @@ function renderSponsorAd(placementKey, containerId) {
       ? `<a class="sponsor-banner" href="${escapeHtml(sponsorLink)}"${isEmailLink ? "" : ' target="_blank" rel="noopener noreferrer"'}>${imageHtml}</a>`
       : `<div class="sponsor-banner">${imageHtml}</div>`;
 
-    container.innerHTML = bannerHtml + contactHtml;
+    container.innerHTML = bannerHtml;
     return;
   }
 
