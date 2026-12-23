@@ -82,7 +82,9 @@ const translations = {
     heroHeadingHighlight: "All in One Place.",
     heroSubheading: "Find government services, certificates, scholarships, jobs, education resources and business opportunities — with the information and guidance you need.",
     searchPlaceholder: "Search a Government service... (e.g., Income, Driving Licence)",
-    categorySectionHeading: "Not sure what service you need?",
+    categorySectionHeading: "Explore Categories",
+    categorySectionSubtitle: "Choose a category to find the service you need.",
+    viewAllCategories: "View All Categories",
     catAll: "All",
     catDocuments: "📄 Documents & Certificates",
     catId: "🪪 ID & Personal",
@@ -142,7 +144,9 @@ const translations = {
     heroHeadingHighlight: "എല്ലാം ഒരിടത്ത്.",
     heroSubheading: "സർക്കാർ സേവനങ്ങൾ, സർട്ടിഫിക്കറ്റുകൾ, സ്കോളർഷിപ്പുകൾ, തൊഴിലവസരങ്ങൾ, വിദ്യാഭ്യാസ വിഭവങ്ങൾ, ബിസിനസ് അവസരങ്ങൾ എന്നിവയെക്കുറിച്ചുള്ള ആവശ്യമായ വിവരങ്ങളും മാർഗനിർദേശങ്ങളും ഒരിടത്ത് കണ്ടെത്തൂ.",
     searchPlaceholder: "ആവശ്യമായ സർവീസ് തിരയുക... (ഉദാ: വരുമാന സർട്ടിഫിക്കറ്റ്, ഡ്രൈവിംഗ് ലൈസൻസ്)",
-    categorySectionHeading: "ഏത് സേവനമാണ് വേണ്ടതെന്ന് വ്യക്തമല്ലേ?",
+    categorySectionHeading: "വിഭാഗങ്ങൾ തിരഞ്ഞെടുക്കൂ",
+    categorySectionSubtitle: "ആവശ്യമായ സേവനം കണ്ടെത്താൻ ഒരു വിഭാഗം തിരഞ്ഞെടുക്കുക.",
+    viewAllCategories: "എല്ലാ വിഭാഗങ്ങളും കാണുക",
     catAll: "എല്ലാം",
     catDocuments: "📄 രേഖകളും സർട്ടിഫിക്കറ്റുകളും",
     catId: "🪪 തിരിച്ചറിയൽ രേഖകൾ",
@@ -414,6 +418,19 @@ document.addEventListener("DOMContentLoaded", function () {
 // ==========================================
 // NAVIGATION & VIEWS
 // ==========================================
+
+function toggleAllCategories() {
+  const grid = document.getElementById("categoryMoreGrid");
+  const button = document.getElementById("viewAllCategoriesBtn");
+  if (!grid || !button) return;
+  const expanded = button.getAttribute("aria-expanded") === "true";
+  grid.hidden = expanded;
+  button.setAttribute("aria-expanded", String(!expanded));
+  const label = currentLang === "ml"
+    ? (expanded ? "എല്ലാ വിഭാഗങ്ങളും കാണുക" : "വിഭാഗങ്ങൾ ചുരുക്കുക")
+    : (expanded ? "View All Categories" : "Show Fewer Categories");
+  button.innerHTML = `${label} <span aria-hidden="true">${expanded ? "⌄" : "⌃"}</span>`;
+}
 
 function navigateTo(viewName, updateHistory = true) {
   currentView = viewName;
