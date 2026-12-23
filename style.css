@@ -2396,3 +2396,91 @@ body.search-focus-mode #view-home > .category-section {
 .sponsor-contact .sponsor-contact-link:hover {
   background: #ffe09a;
 }
+
+
+/* Homepage sponsor: one clean banner with a compact email action */
+.hero-redesign #sponsorSection,
+.hero-redesign #sponsorHomeAd {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1080px;
+  min-width: 0;
+}
+
+.hero-redesign #sponsorSection {
+  margin: 1.2rem auto 0;
+}
+
+.hero-redesign .sponsor-banner {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+  border-radius: 12px;
+  line-height: 0;
+}
+
+.hero-redesign .sponsor-banner img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  max-height: 220px;
+  object-fit: contain;
+  object-position: center;
+  margin: 0 auto;
+}
+
+.hero-redesign .sponsor-contact--compact {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  margin-top: 0.55rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.hero-redesign .sponsor-contact--compact .sponsor-contact-link {
+  width: auto;
+  min-height: 36px;
+  padding: 0.5rem 0.9rem;
+  border-radius: 8px;
+  font-size: 0.78rem;
+  white-space: normal;
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .hero-redesign #sponsorSection {
+    margin-top: 0.9rem;
+  }
+
+  .hero-redesign .sponsor-banner {
+    border-radius: 9px;
+  }
+
+  .hero-redesign .sponsor-banner img {
+    max-height: 150px;
+  }
+
+  .hero-redesign .sponsor-contact--compact {
+    justify-content: center;
+    margin-top: 0.45rem;
+  }
+
+  .hero-redesign .sponsor-contact--compact .sponsor-contact-link {
+    width: 100%;
+    max-width: 100%;
+    min-height: 38px;
+  }
+}
+
+@media (max-width: 360px) {
+  .hero-redesign .sponsor-banner img {
+    max-height: 125px;
+  }
+}
