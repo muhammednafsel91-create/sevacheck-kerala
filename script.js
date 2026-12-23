@@ -249,7 +249,7 @@ function renderSponsorAd(placementKey, containerId) {
   const isEmailLink = /^mailto:/i.test(sponsorLink);
   const email = window.SPONSOR_ADS?.contactEmail || "sevacheckkerala@gmail.com";
   const subject = window.SPONSOR_ADS?.contactSubject || "SevaCheck Kerala Promotion Enquiry";
-  const contactUrl = `mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent(subject)}`;
+  const contactUrl = `mailto:${email}?subject=${encodeURIComponent(subject)}`;
   const isMalayalam = currentLang === "ml";
 
   const contactHtml = `
