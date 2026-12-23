@@ -194,97 +194,52 @@
         </div>
       </section>
 
-      <!-- CATEGORY FILTER SECTION -->
-      <section class="category-section">
-
+      <!-- CATEGORY CARDS -->
+      <section class="category-section category-cards-section" aria-labelledby="categorySectionHeading">
         <div class="category-section-heading">
-          <h3 id="categorySectionHeading" data-i18n="categorySectionHeading">
-            Not sure what service you need?
-          </h3>
+          <h3 id="categorySectionHeading" data-i18n="categorySectionHeading">Explore Categories</h3>
+          <p class="category-section-subtitle" data-i18n="categorySectionSubtitle">Choose a category to find the service you need.</p>
         </div>
-
-        <div class="helper-chips-container">
-          <div class="helper-chips-scroll" id="categoryChips">
-
-            <button class="helper-chip active" id="cat-all"
-                    data-category="all"
-                    onclick="filterCategory('all', this)"
-                    data-i18n="catAll">
-              All
-            </button>
-
-            <button class="helper-chip" id="cat-documents"
-                    data-category="documents"
-                    onclick="filterCategory('documents', this)"
-                    data-i18n="catDocuments">
-              📄 Documents &amp; Certificates
-            </button>
-
-            <button class="helper-chip" id="cat-id"
-                    data-category="id"
-                    onclick="filterCategory('id', this)"
-                    data-i18n="catId">
-              🪪 ID &amp; Personal
-            </button>
-
-            <button class="helper-chip" id="cat-government"
-                    data-category="government"
-                    onclick="filterCategory('government', this)"
-                    data-i18n="catGovernment">
-              🏛️ Government &amp; Local
-            </button>
-
-            <button class="helper-chip" id="cat-education"
-                    data-category="education"
-                    onclick="filterCategory('education', this)"
-                    data-i18n="catEducation">
-              🎓 Education
-            </button>
-
-            <button class="helper-chip" id="cat-travel"
-                    data-category="travel"
-                    onclick="filterCategory('travel', this)"
-                    data-i18n="catTravel">
-              🚗 Travel &amp; Transport
-            </button>
-
-            <button class="helper-chip" id="cat-police"
-                    data-category="police"
-                    onclick="filterCategory('police', this)"
-                    data-i18n="catPolice">
-              🛡 Police &amp; Public Safety
-            </button>
-
-            <button class="helper-chip" id="cat-employment"
-                    data-category="employment"
-                    onclick="filterCategory('employment', this)"
-                    data-i18n="catEmployment">
-              💼 Employment &amp; Welfare
-            </button>
-
-            <button class="helper-chip" id="cat-norka"
-                    data-category="norka"
-                    onclick="filterCategory('norka', this)"
-                    data-i18n="catNorka">
-              ✈️ NORKA / Pravasi
-            </button>
-
-            <button class="helper-chip" id="cat-other"
-                    data-category="other"
-                    onclick="filterCategory('other', this)"
-                    data-i18n="catOther">
-              📦 Other Services
-            </button>
-
-                    </div>
+        <div class="category-cards-grid" id="categoryChips">
+          <button class="category-card" type="button" data-category="documents" onclick="filterCategory('documents', this)">
+            <span class="category-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3.75h7l4 4V20a.75.75 0 0 1-.75.75h-10.5A.75.75 0 0 1 6 20V4.5a.75.75 0 0 1 .75-.75Z"/><path d="M14 3.75V8h4M9 12h6M9 15.5h6M9 19h3"/></svg></span>
+            <span class="category-card-title" data-i18n="catDocuments">Documents &amp; Certificates</span><span class="category-card-arrow" aria-hidden="true">↗</span>
+          </button>
+          <button class="category-card" type="button" data-category="id" onclick="filterCategory('id', this)">
+            <span class="category-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="11" r="2"/><path d="M5.5 16c.7-1.5 1.7-2.2 3-2.2s2.3.7 3 2.2M14 10h4M14 14h4"/></svg></span>
+            <span class="category-card-title" data-i18n="catId">ID &amp; Personal</span><span class="category-card-arrow" aria-hidden="true">↗</span>
+          </button>
+          <button class="category-card" type="button" data-category="government" onclick="filterCategory('government', this)">
+            <span class="category-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3 9 9-5 9 5M5 10h14M6 10v8M10 10v8M14 10v8M18 10v8M4 20h16"/></svg></span>
+            <span class="category-card-title" data-i18n="catGovernment">Government &amp; Local</span><span class="category-card-arrow" aria-hidden="true">↗</span>
+          </button>
+          <button class="category-card" type="button" data-category="education" onclick="filterCategory('education', this)">
+            <span class="category-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m2.5 9 9.5-5 9.5 5L12 14 2.5 9Z"/><path d="M6.5 11.2v5.1c3.5 2.6 7.5 2.6 11 0v-5.1M21.5 9v6"/></svg></span>
+            <span class="category-card-title" data-i18n="catEducation">Education</span><span class="category-card-arrow" aria-hidden="true">↗</span>
+          </button>
         </div>
+        <div class="category-more-grid" id="categoryMoreGrid" hidden>
+          <button class="category-card category-card--compact" type="button" data-category="all" onclick="filterCategory('all', this)">
+            <span class="category-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg></span><span class="category-card-title" data-i18n="catAll">All Services</span>
+          </button>
+          <button class="category-card category-card--compact" type="button" data-category="travel" onclick="filterCategory('travel', this)">
+            <span class="category-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 17 6.5 12h11L19 17M7 12l1-4h8l1 4M4 17h16v2H4zM7 19v1M17 19v1"/></svg></span><span class="category-card-title" data-i18n="catTravel">Travel &amp; Transport</span>
+          </button>
+          <button class="category-card category-card--compact" type="button" data-category="police" onclick="filterCategory('police', this)">
+            <span class="category-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 3 7 3v5c0 4.5-2.8 7.8-7 10-4.2-2.2-7-5.5-7-10V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="category-card-title" data-i18n="catPolice">Police &amp; Public Safety</span>
+          </button>
+          <button class="category-card category-card--compact" type="button" data-category="employment" onclick="filterCategory('employment', this)">
+            <span class="category-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2M3 12h18M10 12v2h4v-2"/></svg></span><span class="category-card-title" data-i18n="catEmployment">Employment &amp; Welfare</span>
+          </button>
+          <button class="category-card category-card--compact" type="button" data-category="norka" onclick="filterCategory('norka', this)">
+            <span class="category-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2.5 14.5 21 6l-6 13-3.5-5-9- -?"/></svg></span><span class="category-card-title" data-i18n="catNorka">NORKA / Pravasi</span>
+          </button>
+          <button class="category-card category-card--compact" type="button" data-category="other" onclick="filterCategory('other', this)">
+            <span class="category-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h16v13H4zM8 7V4h8v3M8 12h8M8 16h5"/></svg></span><span class="category-card-title" data-i18n="catOther">Other Services</span>
+          </button>
+        </div>
+        <button class="view-all-categories" id="viewAllCategoriesBtn" type="button" aria-expanded="false" aria-controls="categoryMoreGrid" onclick="toggleAllCategories()" data-i18n="viewAllCategories">View All Categories <span aria-hidden="true">⌄</span></button>
       </section>
-
-      
-
-
-            
-
 
       <!-- SERVICES SUMMARY -->
       <section class="services-summary">
