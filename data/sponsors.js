@@ -9,7 +9,7 @@ window.SPONSOR_ADS = {
   placements: {
         homepage: {
       image: "assets/sponsor/homepage-main.jpg",
-      link: "mailto:sevacheckkerala@gmail.com?subject=SevaCheck%20Kerala%20Promotion%20Enquiry"
+      link: "https://mail.google.com/mail/?view=cm&fs=1&to=sevacheckkerala@gmail.com&su=SevaCheck%20Kerala%20Promotion%20Enquiry"
     },
 
     categories: {
