@@ -2426,29 +2426,18 @@ body.search-focus-mode #view-home > .category-section {
   width: 100%;
   max-width: 100%;
   height: auto;
-  max-height: 220px;
+  max-height: none;
   object-fit: contain;
   object-position: center;
-  margin: 0 auto;
+  margin: 0;
 }
 
 @media (max-width: 600px) {
   .hero-redesign #sponsorSection {
-    margin-top: 0.9rem;
+    margin-top: 1rem;
   }
 
   .hero-redesign .sponsor-banner {
-    border-radius: 9px;
-  }
-
-  .hero-redesign .sponsor-banner img {
-    max-height: 150px;
-  }
-
-}
-
-@media (max-width: 360px) {
-  .hero-redesign .sponsor-banner img {
-    max-height: 125px;
+    border-radius: 10px;
   }
 }
