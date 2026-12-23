@@ -238,17 +238,34 @@ function renderSponsorAd(placementKey, containerId) {
     ? placement.image
     : "";
 
-  const validImage = /^assets\/sponsor\/[a-zA-Z0-9/_-]+\.(png|jpe?g|webp|gif)$/i.test(imagePath);
+  const validImage = /^assets\\/sponsor\\/[a-zA-Z0-9/_-]+\\.(png|jpe?g|webp|gif)$/i.test(imagePath);
 
-    const sponsorLink = typeof placement?.link === "string" &&
-    (/^https?:\/\//i.test(placement.link) ||
-      /^mailto:[^\s?]+(?:\?subject=[^\s]*)?$/i.test(placement.link))
+  const sponsorLink = typeof placement?.link === "string" &&
+    (/^https?:\\/\\//i.test(placement.link) ||
+      /^mailto:[^\\s?]+(?:\\?subject=[^\\s]*)?$/i.test(placement.link))
       ? placement.link
       : "";
 
   const isEmailLink = /^mailto:/i.test(sponsorLink);
+  const email = window.SPONSOR_ADS?.contactEmail || "sevacheckkerala@gmail.com";
+  const subject = window.SPONSOR_ADS?.contactSubject || "SevaCheck Kerala Promotion Enquiry";
+  const contactUrl = `mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent(subject)}`;
+  const isMalayalam = currentLang === "ml";
 
-  // SHOW SPONSOR IMAGE
+  const contactHtml = `
+    <div class="sponsor-contact">
+      <div class="sponsor-contact-content">
+        <span class="sponsor-label">SPONSOR ADS</span>
+        <p>${isMalayalam
+          ? "നിങ്ങളുടെ സ്ഥാപനത്തിനോ ബിസിനസിനോ SevaCheck Kerala-യിൽ പരസ്യം നൽകാം."
+          : "Promote your organisation or business on SevaCheck Kerala."}</p>
+      </div>
+      <a class="sponsor-contact-link" href="${escapeHtml(contactUrl)}">
+        ${isMalayalam ? "ഇമെയിൽ വഴി ബന്ധപ്പെടുക →" : "CONTACT BY EMAIL →"}
+      </a>
+    </div>
+  `;
+
   if (validImage) {
     const imageHtml = `
       <img
@@ -258,15 +275,16 @@ function renderSponsorAd(placementKey, containerId) {
       >
     `;
 
-        container.innerHTML = sponsorLink
+    const bannerHtml = sponsorLink
       ? `<a class="sponsor-banner" href="${escapeHtml(sponsorLink)}"${isEmailLink ? "" : ' target="_blank" rel="noopener noreferrer"'}>${imageHtml}</a>`
       : `<div class="sponsor-banner">${imageHtml}</div>`;
 
+    container.innerHTML = bannerHtml + contactHtml;
     return;
   }
 
-  // Do not display promotional placeholders when no sponsor is assigned.
-  container.innerHTML = "";
+  // Keep the sponsor promotion visible even when no image is assigned.
+  container.innerHTML = contactHtml;
 }
 // ==========================================
 // CATEGORY SPONSOR AD
