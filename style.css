@@ -2371,3 +2371,28 @@ body.search-focus-mode #view-home > .category-section {
     margin: 0.9rem auto 1.2rem;
   }
 }
+
+
+/* Sponsor promotion — SevaCheck green brand treatment */
+.sponsor-contact {
+  background: linear-gradient(115deg, #064e3b 0%, #0f766e 58%, #123b55 100%);
+  border: 1px solid rgba(242, 198, 109, 0.38);
+  color: #f8fafc;
+}
+
+.sponsor-contact .sponsor-label {
+  color: #f2c66d;
+}
+
+.sponsor-contact .sponsor-contact-content p {
+  color: #f8fafc;
+}
+
+.sponsor-contact .sponsor-contact-link {
+  background: #f2c66d;
+  color: #123b35;
+}
+
+.sponsor-contact .sponsor-contact-link:hover {
+  background: #ffe09a;
+}
