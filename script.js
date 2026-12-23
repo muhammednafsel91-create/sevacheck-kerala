@@ -316,6 +316,21 @@ function updateCategorySponsorAd() {
     return;
   }
 
+  const placement = placementKey
+    .split(".")
+    .reduce((value, key) => value?.[key], window.SPONSOR_ADS?.placements);
+
+  const hasValidSponsorImage =
+    typeof placement?.image === "string" &&
+    /^assets\/sponsor\/[a-zA-Z0-9/_-]+\.(png|jpe?g|webp|gif)$/i.test(placement.image);
+
+  if (!hasValidSponsorImage) {
+    section.style.display = "none";
+    const sponsorContainer = document.getElementById("sponsorCategoryAd");
+    if (sponsorContainer) sponsorContainer.innerHTML = "";
+    return;
+  }
+
   section.style.display = "block";
   renderSponsorAd(placementKey, "sponsorCategoryAd");
 }
