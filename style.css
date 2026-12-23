@@ -2338,7 +2338,6 @@ body.search-active .hero .search-wrapper .find-me-button {
   display: block;
   width: 100%;
   height: auto;
-  max-height: 240px;
   object-fit: contain;
 }
 
@@ -2360,10 +2359,6 @@ body.search-focus-mode #view-home > .category-section {
 
   .hero-redesign .sponsor-banner {
     border-radius: 10px;
-  }
-
-  .hero-redesign .sponsor-banner img {
-    max-height: 150px;
   }
 
   #view-home > .category-section {
