@@ -459,7 +459,7 @@ function navigateTo(viewName, updateHistory = true) {
     if (subcatContainer) subcatContainer.style.display = "none";
     if (serviceGrid) serviceGrid.style.display = "grid";
 
-    document.querySelectorAll(".helper-chip").forEach((btn) => {
+    document.querySelectorAll(".category-card").forEach((btn) => {
       btn.classList.toggle("active", btn.dataset.category === "all");
     });
 
@@ -614,7 +614,7 @@ function filterCategory(category, buttonEl) {
   currentSubcategory = null;
   currentChildSubcategory = null;
   updateCategorySponsorAd();
-  document.querySelectorAll(".helper-chip").forEach((btn) => btn.classList.remove("active"));
+  document.querySelectorAll(".category-card").forEach((btn) => btn.classList.remove("active"));
   if (buttonEl) buttonEl.classList.add("active");
 
   const subcatContainer = document.getElementById("subcategoryContainer");
