@@ -265,45 +265,8 @@ function renderSponsorAd(placementKey, containerId) {
     return;
   }
 
-  // SHOW PROMOTION FALLBACK
-  const email = window.SPONSOR_ADS?.contactEmail || "support@sevacheck.org";
-  const subject = window.SPONSOR_ADS?.contactSubject || "SevaCheck Kerala Promotion Enquiry";
-  const contactUrl = `mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent(subject)}`;
-
-  const isMalayalam = currentLang === "ml";
-
-  container.innerHTML = `
-    <div class="sponsor-fallback-banner">
-
-      <div class="sponsor-fallback-content">
-
-        <span class="sponsor-label">SPONSOR ADS</span>
-
-        <h3>
-          ${isMalayalam
-            ? "നിങ്ങളുടെ ബിസിനസ് പ്രമോട്ട് ചെയ്യാം"
-            : "Promote Your Business"}
-        </h3>
-
-        <p>
-          ${isMalayalam
-            ? "SevaCheck Kerala വഴി കേരളത്തിലുടനീളമുള്ള കൂടുതൽ ആളുകളിലേക്ക് എത്താം."
-            : "Reach more people across Kerala with SevaCheck Kerala."}
-        </p>
-
-      </div>
-
-      <a
-        href="${contactUrl}"
-        class="sponsor-contact-link"
-      >
-        ${isMalayalam
-          ? "SPONSOR AD സൃഷ്ടിക്കുക →"
-          : "CREATE YOUR SPONSOR AD →"}
-      </a>
-
-    </div>
-  `;
+  // Do not display promotional placeholders when no sponsor is assigned.
+  container.innerHTML = "";
 }
 // ==========================================
 // CATEGORY SPONSOR AD
