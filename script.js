@@ -253,6 +253,14 @@ function renderSponsorAd(placementKey, containerId) {
   const isMalayalam = currentLang === "ml";
 
   const contactHtml = `
+    <div class="sponsor-contact sponsor-contact--compact">
+      <a class="sponsor-contact-link" href="${escapeHtml(contactUrl)}">
+        ${isMalayalam ? "പരസ്യത്തിനായി ഇമെയിൽ ചെയ്യുക →" : "ENQUIRE ABOUT ADVERTISING →"}
+      </a>
+    </div>
+  `;
+
+  const fallbackContactHtml = `
     <div class="sponsor-contact">
       <div class="sponsor-contact-content">
         <span class="sponsor-label">SPONSOR ADS</span>
@@ -284,7 +292,7 @@ function renderSponsorAd(placementKey, containerId) {
   }
 
   // Keep the sponsor promotion visible even when no image is assigned.
-  container.innerHTML = contactHtml;
+  container.innerHTML = fallbackContactHtml;
 }
 // ==========================================
 // CATEGORY SPONSOR AD
