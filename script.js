@@ -421,6 +421,17 @@ document.addEventListener("DOMContentLoaded", function () {
 // NAVIGATION & VIEWS
 // ==========================================
 
+function collapseAllCategories() {
+  const grid = document.getElementById("categoryMoreGrid");
+  const button = document.getElementById("viewAllCategoriesBtn");
+  if (grid) grid.hidden = true;
+  if (button) {
+    button.setAttribute("aria-expanded", "false");
+    const label = currentLang === "ml" ? "എല്ലാ വിഭാഗങ്ങളും കാണുക" : "View All Categories";
+    button.innerHTML = `${label} <span aria-hidden="true">⌄</span>`;
+  }
+}
+
 function toggleAllCategories() {
   const grid = document.getElementById("categoryMoreGrid");
   const button = document.getElementById("viewAllCategoriesBtn");
@@ -625,6 +636,7 @@ function filterCategory(category, buttonEl) {
   currentSearchQuery = "";
   const searchInput = document.getElementById("searchInput");
   if (searchInput) searchInput.value = "";
+  collapseAllCategories();
 
   const hero = document.querySelector("#view-home .hero");
   const categorySection = document.querySelector("#view-home .category-cards-section");
@@ -672,6 +684,7 @@ function backToCategoryHome() {
   if (subcatContainer) subcatContainer.style.display = "none";
   if (grid) grid.style.display = "grid";
   if (searchInput) searchInput.value = "";
+  collapseAllCategories();
 
   document.querySelectorAll(".category-card").forEach((btn) => btn.classList.remove("active"));
   updateCategorySponsorAd();
