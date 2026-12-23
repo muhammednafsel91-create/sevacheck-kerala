@@ -238,11 +238,11 @@ function renderSponsorAd(placementKey, containerId) {
     ? placement.image
     : "";
 
-  const validImage = /^assets\\/sponsor\\/[a-zA-Z0-9/_-]+\\.(png|jpe?g|webp|gif)$/i.test(imagePath);
+  const validImage = /^assets\/sponsor\/[a-zA-Z0-9/_-]+\.(png|jpe?g|webp|gif)$/i.test(imagePath);
 
   const sponsorLink = typeof placement?.link === "string" &&
-    (/^https?:\\/\\//i.test(placement.link) ||
-      /^mailto:[^\\s?]+(?:\\?subject=[^\\s]*)?$/i.test(placement.link))
+    (/^https?:\/\//i.test(placement.link) ||
+      /^mailto:[^\s?]+(?:\?subject=[^\s]*)?$/i.test(placement.link))
       ? placement.link
       : "";
 
