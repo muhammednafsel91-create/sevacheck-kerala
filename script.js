@@ -105,6 +105,7 @@ const translations = {
     emptyStateText: "Try searching for words like 'Income', 'Passport', 'Birth', or 'Licence'.",
     viewChecklistBtn: "View Checklist & Details →",
     backToHome: "← Back to all services",
+    backToHomeScreen: "← Back to Home",
     headingWho: "👥 Who May Need It",
     headingEligibility: "✅ Basic Eligibility",
     headingDocs: "📄 Documents to Prepare",
@@ -613,43 +614,61 @@ function filterCategory(category, buttonEl) {
   currentCategory = category;
   currentSubcategory = null;
   currentChildSubcategory = null;
-  updateCategorySponsorAd();
-  document.querySelectorAll(".category-card").forEach((btn) => btn.classList.remove("active"));
-  if (buttonEl) buttonEl.classList.add("active");
+  currentSearchQuery = "";
+  const searchInput = document.getElementById("searchInput");
+  if (searchInput) searchInput.value = "";
 
+  const hero = document.querySelector("#view-home .hero");
+  const categorySection = document.querySelector("#view-home .category-cards-section");
+  const toolbar = document.getElementById("categoryResultsToolbar");
   const subcatContainer = document.getElementById("subcategoryContainer");
   const grid = document.getElementById("serviceGrid");
 
-  if (currentCategory === "other" && !currentSearchQuery) {
-    renderSubcategories();
-  } else if (currentCategory === "education" && !currentSearchQuery) {
-    renderEducationSubcategories();
-  } else {
-    if (subcatContainer) subcatContainer.style.display = "none";
-    if (grid) grid.style.display = "grid";
-    renderServices();
-  }
+  if (hero) hero.hidden = true;
+  if (categorySection) categorySection.hidden = true;
+  if (toolbar) toolbar.hidden = false;
+  if (subcatContainer) subcatContainer.style.display = "none";
+  if (grid) grid.style.display = "grid";
 
-    requestAnimationFrame(() => {
+  document.querySelectorAll(".category-card").forEach((btn) => btn.classList.remove("active"));
+  if (buttonEl) buttonEl.classList.add("active");
+
+  updateCategorySponsorAd();
+  renderServices();
+
+  requestAnimationFrame(() => {
     const header = document.querySelector(".site-header");
-    const categorySection = document.querySelector(".category-section");
-
-    if (!categorySection) return;
-
-    const headerHeight = header
-      ? header.getBoundingClientRect().height
-      : 0;
-
-    const targetPosition =
-      window.scrollY +
-      categorySection.getBoundingClientRect().top -
-      headerHeight - 8;
-
-    window.scrollTo({
-      top: Math.max(0, targetPosition),
-      behavior: "smooth"
-    });
+    const summary = document.querySelector(".services-summary");
+    const headerHeight = header ? header.getBoundingClientRect().height : 0;
+    const top = summary ? window.scrollY + summary.getBoundingClientRect().top - headerHeight - 10 : 0;
+    window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
   });
+}
+
+function backToCategoryHome() {
+  currentCategory = "all";
+  currentSubcategory = null;
+  currentChildSubcategory = null;
+  currentSearchQuery = "";
+
+  const hero = document.querySelector("#view-home .hero");
+  const categorySection = document.querySelector("#view-home .category-cards-section");
+  const toolbar = document.getElementById("categoryResultsToolbar");
+  const subcatContainer = document.getElementById("subcategoryContainer");
+  const grid = document.getElementById("serviceGrid");
+  const searchInput = document.getElementById("searchInput");
+
+  if (hero) hero.hidden = false;
+  if (categorySection) categorySection.hidden = false;
+  if (toolbar) toolbar.hidden = true;
+  if (subcatContainer) subcatContainer.style.display = "none";
+  if (grid) grid.style.display = "grid";
+  if (searchInput) searchInput.value = "";
+
+  document.querySelectorAll(".category-card").forEach((btn) => btn.classList.remove("active"));
+  updateCategorySponsorAd();
+  renderServices();
+  window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
 
