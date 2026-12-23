@@ -2656,3 +2656,49 @@ body.search-focus-mode #view-home > .category-section {
   .category-cards-section .category-cards-grid,
   .category-cards-section .category-more-grid:not([hidden]) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
+
+/* Category selection is a clear page state: show results, not category tiles. */
+body.category-results-mode #view-home .category-cards-section,
+body.category-results-mode #view-home .hero {
+  display: none !important;
+}
+body.category-results-mode #view-home #categoryResultsToolbar {
+  display: block !important;
+}
+body:not(.category-results-mode) #view-home #categoryResultsToolbar {
+  display: none !important;
+}
+
+/* Service results use the full available content width on phones. */
+#view-home .service-grid {
+  width: 100%;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+#view-home .service-card {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  padding: clamp(1.1rem, 4vw, 1.5rem);
+  border-radius: 16px;
+}
+#view-home .service-card h2,
+#view-home .service-card .card-title {
+  font-size: clamp(1.08rem, 4.4vw, 1.25rem);
+  line-height: 1.4;
+}
+#view-home .category-results-toolbar {
+  width: min(calc(100% - 2rem), 1200px);
+  margin: 1rem auto .8rem;
+}
+@media (min-width: 760px) {
+  #view-home .service-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+}
+@media (min-width: 1100px) {
+  #view-home .service-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
