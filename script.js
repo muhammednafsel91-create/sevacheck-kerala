@@ -466,6 +466,7 @@ function navigateTo(viewName, updateHistory = true) {
     const homeHero = document.querySelector("#view-home .hero");
     const homeCategories = document.querySelector("#view-home .category-cards-section");
     const categoryToolbar = document.getElementById("categoryResultsToolbar");
+    document.body.classList.remove("category-results-mode");
     if (homeHero) homeHero.hidden = false;
     if (homeCategories) homeCategories.hidden = false;
     if (categoryToolbar) categoryToolbar.hidden = true;
@@ -637,6 +638,7 @@ function filterCategory(category, buttonEl) {
   const searchInput = document.getElementById("searchInput");
   if (searchInput) searchInput.value = "";
   collapseAllCategories();
+  document.body.classList.add("category-results-mode");
 
   const hero = document.querySelector("#view-home .hero");
   const categorySection = document.querySelector("#view-home .category-cards-section");
@@ -685,6 +687,7 @@ function backToCategoryHome() {
   if (grid) grid.style.display = "grid";
   if (searchInput) searchInput.value = "";
   collapseAllCategories();
+  document.body.classList.remove("category-results-mode");
 
   document.querySelectorAll(".category-card").forEach((btn) => btn.classList.remove("active"));
   updateCategorySponsorAd();
