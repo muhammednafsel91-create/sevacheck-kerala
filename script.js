@@ -433,16 +433,15 @@ function collapseAllCategories() {
 }
 
 function toggleAllCategories() {
-  const grid = document.getElementById("categoryMoreGrid");
+  const section = document.querySelector(".category-cards-section");
   const button = document.getElementById("viewAllCategoriesBtn");
-  if (!grid || !button) return;
-  const expanded = button.getAttribute("aria-expanded") === "true";
-  grid.hidden = expanded;
-  button.setAttribute("aria-expanded", String(!expanded));
+  if (!section || !button) return;
+  const expanded = section.classList.toggle("categories-expanded");
+  button.setAttribute("aria-expanded", String(expanded));
   const label = currentLang === "ml"
-    ? (expanded ? "എല്ലാ വിഭാഗങ്ങളും കാണുക" : "വിഭാഗങ്ങൾ ചുരുക്കുക")
-    : (expanded ? "View All Categories" : "Show Fewer Categories");
-  button.innerHTML = `${label} <span aria-hidden="true">${expanded ? "⌄" : "⌃"}</span>`;
+    ? (expanded ? "വിഭാഗങ്ങൾ ചുരുക്കുക" : "കൂടുതൽ വിഭാഗങ്ങൾ കാണുക")
+    : (expanded ? "Show Fewer Categories" : "View More Categories");
+  button.innerHTML = `${label} <span aria-hidden="true">${expanded ? "⌃" : "⌄"}</span>`;
 }
 
 function navigateTo(viewName, updateHistory = true) {
@@ -467,6 +466,7 @@ function navigateTo(viewName, updateHistory = true) {
     const homeCategories = document.querySelector("#view-home .category-cards-section");
     const categoryToolbar = document.getElementById("categoryResultsToolbar");
     document.body.classList.remove("category-results-mode");
+    document.body.classList.add("homepage-category-only");
     if (homeHero) homeHero.hidden = false;
     if (homeCategories) homeCategories.hidden = false;
     if (categoryToolbar) categoryToolbar.hidden = true;
@@ -485,7 +485,19 @@ function navigateTo(viewName, updateHistory = true) {
     });
 
     updateCategorySponsorAd();
-    renderServices();
+    if (viewName === "services") {
+      document.body.classList.remove("homepage-category-only");
+      renderServices();
+    } else {
+      const grid = document.getElementById("serviceGrid");
+      const summary = document.querySelector(".services-summary");
+      const empty = document.getElementById("emptyState");
+      const trust = document.querySelector("#view-home .trust-banner");
+      if (grid) grid.innerHTML = "";
+      if (summary) summary.hidden = true;
+      if (empty) empty.hidden = true;
+      if (trust) trust.hidden = true;
+    }
     document.getElementById("view-home").style.display = "block";
     const navServices = document.getElementById("nav-services");
     const navHome = document.getElementById("nav-home");
@@ -639,6 +651,7 @@ function filterCategory(category, buttonEl) {
   if (searchInput) searchInput.value = "";
   collapseAllCategories();
   document.body.classList.add("category-results-mode");
+  document.body.classList.remove("homepage-category-only");
 
   const hero = document.querySelector("#view-home .hero");
   const categorySection = document.querySelector("#view-home .category-cards-section");
@@ -688,6 +701,10 @@ function backToCategoryHome() {
   if (searchInput) searchInput.value = "";
   collapseAllCategories();
   document.body.classList.remove("category-results-mode");
+  document.body.classList.add("homepage-category-only");
+  document.querySelector(".category-cards-section")?.classList.remove("categories-expanded");
+  const moreButton = document.getElementById("viewAllCategoriesBtn");
+  if (moreButton) moreButton.setAttribute("aria-expanded", "false");
 
   document.querySelectorAll(".category-card").forEach((btn) => btn.classList.remove("active"));
   updateCategorySponsorAd();
@@ -699,6 +716,7 @@ function backToCategoryHome() {
 function handleSearch() {
   const input = document.getElementById("searchInput");
   currentSearchQuery = input ? input.value.trim().toLowerCase() : "";
+  if (currentSearchQuery) document.body.classList.remove("homepage-category-only");
 
   const subcatContainer = document.getElementById("subcategoryContainer");
   const grid = document.getElementById("serviceGrid");
@@ -936,7 +954,7 @@ function getFilteredServices() {
         return s.subcategory === currentSubcategory;
       }
 
-      return false;
+      return true;
     }
 
     return (
