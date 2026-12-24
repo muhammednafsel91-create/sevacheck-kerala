@@ -2713,7 +2713,7 @@ body:not(.category-results-mode) #view-home #categoryResultsToolbar {
 #view-home .category-cards-section .category-card:nth-child(n+5) { display:none; }
 #view-home .category-cards-section.categories-expanded .category-card { display:flex; }
 #view-home .category-cards-section .view-all-categories { display:flex; }
-@media (min-width:600px) {
+@media (min-width:768px) {
  #view-home .category-cards-section .category-cards-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
  #view-home .category-cards-section .category-card:nth-child(n+5) { display:flex; }
  #view-home .category-cards-section .category-card:nth-child(n+7) { display:none; }
