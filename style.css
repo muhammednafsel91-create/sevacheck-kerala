@@ -2734,3 +2734,15 @@ body.homepage-category-only #view-home .trust-banner { display:none !important; 
 body.category-results-mode #view-home .services-summary,
 body.category-results-mode #view-home #serviceGrid { display:block; }
 body.category-results-mode #view-home #serviceGrid { display:grid; }
+
+
+/* MOBILE ONLY: show the first four category cards until View More is tapped.
+   !important is required because the shared card reset sets display:flex!important. */
+@media (max-width: 767px) {
+  #view-home .category-cards-section:not(.categories-expanded) .category-card:nth-child(n+5) {
+    display: none !important;
+  }
+  #view-home .category-cards-section.categories-expanded .category-card {
+    display: flex !important;
+  }
+}
