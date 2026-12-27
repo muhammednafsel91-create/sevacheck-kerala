@@ -671,6 +671,10 @@ function filterCategory(category, buttonEl) {
   updateCategorySponsorAd();
   if (category === "education") {
     renderEducationSubcategories();
+  } else if (category === "other") {
+    renderSubcategories();
+  } else if (category === "government") {
+    renderGovernmentSubcategories();
   } else {
     renderServices();
   }
@@ -920,6 +924,13 @@ function getFilteredServices() {
       );
     }
 
+    if (currentCategory === "government" && currentSubcategory !== null && !currentSearchQuery) {
+      return (
+        (s.category === "government" || s.relatedCategory === "government" || s.secondaryCategory === "government") &&
+        s.subcategory === currentSubcategory
+      );
+    }
+
     if (currentCategory === "education" && !currentSearchQuery) {
       const isEdu =
         s.category === "education" ||
@@ -1133,6 +1144,82 @@ function resetSubcategory() {
 }
 
 // ==========================================
+// GOVERNMENT & LOCAL: SUBCATEGORY CONTROLLER
+// ==========================================
+const governmentSubcategoryMetadata = [
+  {
+    slug: "building-construction",
+    icon: "🏗️",
+    name: { en: "Building & Construction", ml: "കെട്ടിട നിർമ്മാണം & അനുമതികൾ" }
+  },
+  {
+    slug: "industry-business",
+    icon: "🏭",
+    name: { en: "Industry & Business", ml: "വ്യവസായം & ബിസിനസ്" }
+  }
+];
+
+function renderGovernmentSubcategories() {
+  const subcatContainer = document.getElementById("subcategoryContainer");
+  const grid = document.getElementById("serviceGrid");
+  const emptyState = document.getElementById("emptyState");
+  const countEl = document.getElementById("servicesCount");
+  const t = translations[currentLang];
+
+  if (emptyState) emptyState.style.display = "none";
+  if (grid) {
+    grid.innerHTML = "";
+    grid.style.display = "none";
+  }
+
+  const groups = governmentSubcategoryMetadata
+    .map((sub) => ({
+      ...sub,
+      count: allServices.filter((service) =>
+        (service.category === "government" ||
+          service.relatedCategory === "government" ||
+          service.secondaryCategory === "government") &&
+        service.subcategory === sub.slug
+      ).length
+    }))
+    .filter((sub) => sub.count > 0);
+
+  if (countEl) countEl.textContent = `${groups.length} ${t.subcategoriesCount}`;
+  if (!subcatContainer) return;
+
+  subcatContainer.style.display = "grid";
+  subcatContainer.innerHTML = groups.map((sub) => {
+    const title = sub.name[currentLang] || sub.name.en;
+    return `
+      <div class="subcategory-card" onclick="selectGovernmentSubcategory('${sub.slug}')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')selectGovernmentSubcategory('${sub.slug}')">
+        <div class="subcategory-card-icon">${sub.icon}</div>
+        <div class="subcategory-card-content">
+          <h4 class="subcategory-card-title">${escapeHtml(title)}</h4>
+          <span class="subcategory-card-count">${sub.count} ${t.servicesSuffix}</span>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+function selectGovernmentSubcategory(subcategoryId) {
+  currentSubcategory = subcategoryId;
+  currentChildSubcategory = null;
+  const subcatContainer = document.getElementById("subcategoryContainer");
+  const grid = document.getElementById("serviceGrid");
+  if (subcatContainer) subcatContainer.style.display = "none";
+  if (grid) grid.style.display = "grid";
+  renderServices();
+}
+
+function resetGovernmentSubcategory() {
+  currentSubcategory = null;
+  currentChildSubcategory = null;
+  updateCategorySponsorAd();
+  renderGovernmentSubcategories();
+}
+
+// ==========================================
 // EDUCATION SERVICES: SUBCATEGORY CONTROLLER
 // ==========================================
 
@@ -1343,6 +1430,17 @@ function renderServices() {
       <div class="subcat-breadcrumb-bar" style="grid-column: 1 / -1;">
         <span class="subcat-breadcrumb-title">${subIcon} ${escapeHtml(subTitle)}</span>
         <button type="button" class="subcat-back-btn" onclick="resetSubcategory()">${t.backToSubcategories}</button>
+      </div>
+    `;
+  } else if (currentCategory === "government" && currentSubcategory !== null && !currentSearchQuery) {
+    const activeSubMeta = governmentSubcategoryMetadata.find((m) => m.slug === currentSubcategory);
+    const subTitle = activeSubMeta ? (activeSubMeta.name[currentLang] || activeSubMeta.name.en) : "";
+    const subIcon = activeSubMeta ? activeSubMeta.icon : "🏛️";
+
+    breadcrumbHtml = `
+      <div class="subcat-breadcrumb-bar" style="grid-column: 1 / -1;">
+        <span class="subcat-breadcrumb-title">${subIcon} ${escapeHtml(subTitle)}</span>
+        <button type="button" class="subcat-back-btn" onclick="resetGovernmentSubcategory()">${t.backToSubcategories}</button>
       </div>
     `;
   } else if (currentCategory === "education" && !currentSearchQuery) {
