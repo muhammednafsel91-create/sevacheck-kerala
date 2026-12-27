@@ -86,15 +86,15 @@ const translations = {
     categorySectionSubtitle: "Choose a category to find the service you need.",
     viewAllCategories: "View All Categories",
     catAll: "All",
-    catDocuments: "📄 Documents & Certificates",
-    catId: "🪪 ID & Personal",
-    catGovernment: "🏛️ Government & Local",
-    catEducation: "🎓 Education",
-    catTravel: "🚗 Travel & Transport",
-    catPolice: "🛡 Police & Public Safety",
-    catEmployment: "💼 Employment & Welfare",
-    catNorka: "✈️ NORKA / Pravasi",
-    catOther: "📦 Other Services",
+    catDocuments: "Documents & Certificates",
+    catId: "ID & Personal",
+    catGovernment: "Government & Local",
+    catEducation: "Education",
+    catTravel: "Travel & Transport",
+    catPolice: "Police & Public Safety",
+    catEmployment: "Employment & Welfare",
+    catNorka: "NORKA / Pravasi",
+    catOther: "Other Services",
     popularServicesHeading: "Popular Services",
     showingCount: "Showing {count} services",
     subcategoriesCount: "Subcategories",
@@ -149,15 +149,15 @@ const translations = {
     categorySectionSubtitle: "ആവശ്യമായ സേവനം കണ്ടെത്താൻ ഒരു വിഭാഗം തിരഞ്ഞെടുക്കുക.",
     viewAllCategories: "എല്ലാ വിഭാഗങ്ങളും കാണുക",
     catAll: "എല്ലാം",
-    catDocuments: "📄 രേഖകളും സർട്ടിഫിക്കറ്റുകളും",
-    catId: "🪪 തിരിച്ചറിയൽ രേഖകൾ",
-    catGovernment: "🏛️ സർക്കാർ & തദ്ദേശ സ്ഥാപനങ്ങൾ",
-    catEducation: "🎓 വിദ്യാഭ്യാസം",
-    catTravel: "🚗 യാത്രയും വാഹനങ്ങളും",
-    catPolice: "🛡️ പോലീസ് & പബ്ലിക് സേഫ്റ്റി",
-    catEmployment: "💼 തൊഴിലും ക്ഷേമവും",
-    catNorka: "✈️ നോർക്ക / പ്രവാസി സേവനങ്ങൾ",
-    catOther: "📦 മറ്റ് സേവനങ്ങൾ",
+    catDocuments: "രേഖകളും സർട്ടിഫിക്കറ്റുകളും",
+    catId: "തിരിച്ചറിയൽ രേഖകൾ",
+    catGovernment: "സർക്കാർ & തദ്ദേശ സ്ഥാപനങ്ങൾ",
+    catEducation: "വിദ്യാഭ്യാസം",
+    catTravel: "യാത്രയും വാഹനങ്ങളും",
+    catPolice: "പോലീസ് & പബ്ലിക് സേഫ്റ്റി",
+    catEmployment: "തൊഴിലും ക്ഷേമവും",
+    catNorka: "നോർക്ക / പ്രവാസി സേവനങ്ങൾ",
+    catOther: "മറ്റ് സേവനങ്ങൾ",
     popularServicesHeading: "ജനപ്രിയ സേവനങ്ങൾ",
     showingCount: "{count} സേവനങ്ങൾ ലഭ്യമാണ്",
     subcategoriesCount: "ഉപവിഭാഗങ്ങൾ ലഭ്യമാണ്",
@@ -669,7 +669,11 @@ function filterCategory(category, buttonEl) {
   if (buttonEl) buttonEl.classList.add("active");
 
   updateCategorySponsorAd();
-  renderServices();
+  if (category === "education") {
+    renderEducationSubcategories();
+  } else {
+    renderServices();
+  }
 
   requestAnimationFrame(() => {
     const header = document.querySelector(".site-header");
