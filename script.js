@@ -84,6 +84,17 @@ const translations = {
     searchPlaceholder: "Search a Government service... (e.g., Income, Driving Licence)",
     categorySectionHeading: "Explore Categories",
     categorySectionSubtitle: "Choose a category to find the service you need.",
+    opportunitiesEyebrow: "Discover what’s next",
+    opportunitiesHeading: "Opportunities & Updates",
+    opportunitiesSubtitle: "Explore education, career and public-service opportunities in one place.",
+    opportunityEducationTitle: "Scholarships & Education",
+    opportunityEducationDesc: "Explore scholarships, admissions and education-related services.",
+    opportunityJobsTitle: "Jobs & Welfare",
+    opportunityJobsDesc: "Find employment, registration and welfare-related services.",
+    opportunityGovernmentTitle: "Government Schemes",
+    opportunityGovernmentDesc: "Browse government, local-body and public-benefit services.",
+    opportunityNorkaTitle: "NORKA & Pravasi",
+    opportunityNorkaDesc: "Explore services and support for Keralites living abroad.",
     viewAllCategories: "View All Categories",
     catAll: "All",
     catDocuments: "Documents & Certificates",
@@ -147,6 +158,17 @@ const translations = {
     searchPlaceholder: "ആവശ്യമായ സർവീസ് തിരയുക... (ഉദാ: വരുമാന സർട്ടിഫിക്കറ്റ്, ഡ്രൈവിംഗ് ലൈസൻസ്)",
     categorySectionHeading: "വിഭാഗങ്ങൾ തിരഞ്ഞെടുക്കൂ",
     categorySectionSubtitle: "ആവശ്യമായ സേവനം കണ്ടെത്താൻ ഒരു വിഭാഗം തിരഞ്ഞെടുക്കുക.",
+    opportunitiesEyebrow: "പുതിയ അവസരങ്ങൾ കണ്ടെത്തൂ",
+    opportunitiesHeading: "അവസരങ്ങളും പുതിയ വിവരങ്ങളും",
+    opportunitiesSubtitle: "വിദ്യാഭ്യാസം, തൊഴിൽ, പൊതുസേവനങ്ങൾ എന്നിവയുമായി ബന്ധപ്പെട്ട വിവരങ്ങൾ ഒരിടത്ത് കണ്ടെത്തൂ.",
+    opportunityEducationTitle: "സ്കോളർഷിപ്പുകളും വിദ്യാഭ്യാസവും",
+    opportunityEducationDesc: "സ്കോളർഷിപ്പുകൾ, പ്രവേശനം, വിദ്യാഭ്യാസ സേവനങ്ങൾ എന്നിവ കണ്ടെത്തൂ.",
+    opportunityJobsTitle: "തൊഴിലും ക്ഷേമവും",
+    opportunityJobsDesc: "തൊഴിൽ, രജിസ്ട്രേഷൻ, ക്ഷേമപദ്ധതികളുമായി ബന്ധപ്പെട്ട സേവനങ്ങൾ കണ്ടെത്തൂ.",
+    opportunityGovernmentTitle: "സർക്കാർ പദ്ധതികൾ",
+    opportunityGovernmentDesc: "സർക്കാർ, തദ്ദേശസ്ഥാപന, പൊതുജനക്ഷേമ സേവനങ്ങൾ കാണൂ.",
+    opportunityNorkaTitle: "നോർക്ക & പ്രവാസി",
+    opportunityNorkaDesc: "വിദേശത്തുള്ള കേരളീയർക്കുള്ള സേവനങ്ങളും സഹായങ്ങളും കണ്ടെത്തൂ.",
     viewAllCategories: "എല്ലാ വിഭാഗങ്ങളും കാണുക",
     catAll: "എല്ലാം",
     catDocuments: "രേഖകളും സർട്ടിഫിക്കറ്റുകളും",
@@ -655,12 +677,14 @@ function filterCategory(category, buttonEl) {
 
   const hero = document.querySelector("#view-home .hero");
   const categorySection = document.querySelector("#view-home .category-cards-section");
+  const opportunitiesSection = document.getElementById("opportunitiesSection");
   const toolbar = document.getElementById("categoryResultsToolbar");
   const subcatContainer = document.getElementById("subcategoryContainer");
   const grid = document.getElementById("serviceGrid");
 
   if (hero) hero.hidden = true;
   if (categorySection) categorySection.hidden = true;
+  if (opportunitiesSection) opportunitiesSection.hidden = true;
   if (toolbar) toolbar.hidden = false;
   if (subcatContainer) subcatContainer.style.display = "none";
   if (grid) grid.style.display = "grid";
@@ -696,6 +720,7 @@ function backToCategoryHome() {
 
   const hero = document.querySelector("#view-home .hero");
   const categorySection = document.querySelector("#view-home .category-cards-section");
+  const opportunitiesSection = document.getElementById("opportunitiesSection");
   const toolbar = document.getElementById("categoryResultsToolbar");
   const subcatContainer = document.getElementById("subcategoryContainer");
   const grid = document.getElementById("serviceGrid");
@@ -703,6 +728,7 @@ function backToCategoryHome() {
 
   if (hero) hero.hidden = false;
   if (categorySection) categorySection.hidden = false;
+  if (opportunitiesSection) opportunitiesSection.hidden = false;
   if (toolbar) toolbar.hidden = true;
   if (subcatContainer) subcatContainer.style.display = "none";
   if (grid) grid.style.display = "grid";
