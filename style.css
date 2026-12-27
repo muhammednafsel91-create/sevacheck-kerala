@@ -2746,3 +2746,55 @@ body.category-results-mode #view-home #serviceGrid { display:grid; }
     display: flex !important;
   }
 }
+
+/* Category cards: compact, readable labels in English and Malayalam. */
+#view-home .category-cards-section .category-card {
+  min-height: 154px !important;
+  height: auto;
+  padding: 16px 16px 18px !important;
+  gap: 10px;
+  align-items: flex-start;
+  justify-content: flex-start;
+  text-align: left;
+}
+#view-home .category-cards-section .category-card-icon {
+  flex: 0 0 56px;
+  width: 56px;
+  height: 56px;
+  margin: 0;
+}
+#view-home .category-cards-section .category-card-title {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  margin: 2px 0 18px !important;
+  padding: 0 !important;
+  font-size: clamp(15px, 3.8vw, 18px);
+  line-height: 1.48 !important;
+  font-weight: 650;
+  text-align: left;
+  white-space: normal !important;
+  overflow-wrap: break-word !important;
+  word-break: normal !important;
+  hyphens: none;
+}
+#view-home .category-cards-section .category-card-arrow {
+  right: 14px;
+  bottom: 13px;
+  font-size: 23px;
+}
+@media (max-width: 767px) {
+  #view-home .category-cards-section .category-cards-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  #view-home .category-cards-section .category-card {
+    min-height: 148px !important;
+    padding: 14px 13px 16px !important;
+  }
+  #view-home .category-cards-section .category-card-title {
+    font-size: 15.5px;
+    line-height: 1.48 !important;
+  }
+}
