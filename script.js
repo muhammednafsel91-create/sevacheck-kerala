@@ -926,7 +926,7 @@ function getFilteredServices() {
 
     if (currentCategory === "government" && currentSubcategory !== null && !currentSearchQuery) {
       return (
-        (s.category === "government" || s.relatedCategory === "government" || s.secondaryCategory === "government") &&
+        s.category === "government" &&
         s.subcategory === currentSubcategory
       );
     }
@@ -1176,9 +1176,7 @@ function renderGovernmentSubcategories() {
     .map((sub) => ({
       ...sub,
       count: allServices.filter((service) =>
-        (service.category === "government" ||
-          service.relatedCategory === "government" ||
-          service.secondaryCategory === "government") &&
+        service.category === "government" &&
         service.subcategory === sub.slug
       ).length
     }))
